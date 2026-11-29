@@ -8,10 +8,10 @@
 |---|---|---|---|
 | 1 | `proc.py` | new/changed photos in `../Media`: WebP in 4 sizes (`-s` 640, `-t` 960, `-m` 1280, `-l` ≤2400) | Pillow |
 | 2 | `og.py` | after `proc.py`: 1200×630 JPEG share images in `Site/assets/og/` | Pillow |
-| 3 | `parse.py` → `polish.py` → `routes.py` | itinerary `.docx` changes: data, photos, map routes and FAQs → `safaris.json` + `safaris-data.js` | python-docx |
+| 3 | `parse.py` → `polish.py` → `routes.py` | itinerary `.docx` changes: data, photos, map routes and FAQs → `safaris.json` + `safaris-data.js`. `routes.py` also gives every lodge its canonical name and page id from `lodges.json`, and stops with an error if an itinerary uses a lodge that isn't listed there | python-docx |
 | 4 | `build.py` | **any template, content or config change**: writes every page, `sitemap.xml`, `robots.txt`, `.htaccess` | stdlib only |
 
-`build.py` reads `site.json` (production URL, Search Console token, default share image), `htaccess` (server rules) and the templates in `src/`. Edit those, not the generated files in `Site/` (except `Site/assets/` CSS/JS/data, which are source files).
+`build.py` reads `site.json` (production URL, contact details, Search Console token, default share image), `lodges.json` (accommodation pages), `htaccess` (server rules) and the templates in `src/`. Edit those, not the generated files in `Site/` (except `Site/assets/` CSS/JS/data, which are source files).
 
 ## Local preview
 
@@ -35,3 +35,9 @@ Mirrors Hostinger: directory index, `/dir` → `/dir/`, real 404 page, no direct
 | `python3 tools/tests/perf.py` | lab LCP/CLS/TBT on simulated mobile 4G |
 
 All exit non-zero on failure, so they can run in CI.
+
+## Accommodation (`lodges.json`)
+
+One entry per lodge, camp or hotel used on an itinerary. `match` is a case-insensitive pattern that recognises the name as written in the itinerary documents; `region` groups it on `/accommodation/`; `dests` lists the destination pages it is a base for; `hero` and `images` are photo names from `Site/assets/img/`. Description, features and category come from the lodge paragraphs in the itinerary documents. Which itineraries use each stay, nights and meal basis are calculated from `safaris.json` at build time.
+
+To add a lodge: add an entry, run `python3 tools/routes.py`, then `python3 tools/build.py`. To use real lodge photos, add them with `proc.py` and list them in `images`/`hero`.

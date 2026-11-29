@@ -10,11 +10,11 @@ Validated locally against the production build (`python3 tools/tests/seo.py`, `s
 | Canonical tags | none | every indexable page, absolute `https://wildaraafricasafaris.com/...` |
 | Titles / descriptions | identical across all items in raw HTML | unique per page; titles ≤ 65 chars, descriptions ≤ 155 (0 duplicates) |
 | Social sharing | relative `og:image` (unusable) | absolute 1200×630 JPEG per page, OG + X/Twitter tags |
-| Sitemap / robots | missing | `/sitemap.xml` (65 URLs), `/robots.txt` with sitemap reference |
+| Sitemap / robots | missing | `/sitemap.xml` (87 URLs), `/robots.txt` with sitemap reference |
 | 404 | none (server default) | custom `/404.html`, real 404 status, `noindex` |
 | Structured data | JS-injected FAQ only | TravelAgency, WebSite, BreadcrumbList, TouristTrip, TouristDestination, Article, ItemList, FAQPage (all in HTML) |
 
-## Indexability (65 public pages)
+## Indexability (87 public pages)
 
 | Requirement | Status | Evidence |
 |---|---|---|
@@ -23,7 +23,7 @@ Validated locally against the production build (`python3 tools/tests/seo.py`, `s
 | Renderable without JS | ✅ | titles, H1, intro, itinerary days, FAQs and listing grids pre-rendered (verified with JS disabled) |
 | Canonicalised | ✅ | canonical = own clean URL on every page; filter URLs (`/safaris/?theme=…`) canonicalise to `/safaris/` |
 | Technically indexable | ✅ | `index, follow, max-image-preview:large`; no accidental `noindex`; no localhost/staging URLs |
-| HTTP status | ✅ | 65/65 return 200 on direct load; unknown URLs 404 (no soft 404s, no redirect to home) |
+| HTTP status | ✅ | 87/87 return 200 on direct load; unknown URLs 404 (no soft 404s, no redirect to home) |
 | Duplicate URLs | ✅ | old `.html?id=` URLs 301 → clean URLs; `www` 301 → non-www; `/index.html` 301 → `/` |
 
 ## Metadata pattern

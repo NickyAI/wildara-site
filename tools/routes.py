@@ -93,7 +93,26 @@ def safari_faqs(s):
     ]
 
 
+LODGES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "lodges.json")))
+
+
+def lodge_for(name):
+    for l in LODGES:
+        if re.search(l["match"], name, re.I):
+            return l
+    raise SystemExit(f"routes.py: no entry in tools/lodges.json matches accommodation '{name}'")
+
+
 for s in D:
+    for a in s["accommodation"]:           # canonical names + link to /accommodation/<id>/
+        l = lodge_for(a["name"])           # canonical names match their own pattern, so re-runs are stable
+        a["name"], a["lodge"] = l["name"], l["id"]
+    for d in s["itinerary"]:               # the night's stay as written in the day-by-day text
+        d.pop("lodge", None)
+        if d.get("stay"):
+            m = next((x for x in LODGES if re.search(x["match"], d["stay"], re.I)), None)
+            if m:
+                d["stay"], d["lodge"] = m["name"], m["id"]
     route = []
     for d in s["itinerary"]:
         ks = stops_in(d["title"]) or (stops_in(d.get("stay", "")) if d.get("stay") else [])

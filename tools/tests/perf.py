@@ -8,7 +8,7 @@ import asyncio, sys
 from playwright.async_api import async_playwright
 
 BASE = (sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8080").rstrip("/")
-PAGES = ["/?nointro", "/safaris/", "/safaris/7-days-amazing-big-five-wildlife/", "/destinations/serengeti/", "/journal/what-to-pack-for-safari/", "/contact/"]
+PAGES = ["/?nointro", "/safaris/", "/safaris/7-days-amazing-big-five-wildlife/", "/destinations/serengeti/", "/accommodation/", "/accommodation/serengeti-classic-view-camp/", "/journal/what-to-pack-for-safari/", "/contact/"]
 OBS = """() => { window.__v = {lcp: 0, cls: 0, tbt: 0, lcpEl: ''};
   new PerformanceObserver(l => { for (const e of l.getEntries()) { __v.lcp = e.startTime; __v.lcpEl = (e.element && (e.element.tagName + '.' + (e.element.className||'')).slice(0,60)) || e.url.slice(-50); } }).observe({type: 'largest-contentful-paint', buffered: true});
   new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) __v.cls += e.value; }).observe({type: 'layout-shift', buffered: true});

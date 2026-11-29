@@ -12,7 +12,8 @@
   var safari = (window.WILDARA_SAFARIS || []).filter(function (s) { return s.id === q.get('safari'); })[0];
   var NAMES = { serengeti: 'Serengeti National Park', mara: 'Northern Serengeti & the Mara River', ndutu: 'Ndutu & the southern plains', ngorongoro: 'Ngorongoro Crater', tarangire: 'Tarangire National Park', manyara: 'Lake Manyara', eyasi: 'Lake Eyasi', arusha: 'Arusha & Arusha National Park', zanzibar: 'Zanzibar',
     'great-migration': 'The Great Migration', 'big-five': 'Big Five & big cats', 'hot-air-balloon': 'Hot-air balloon safari', 'walking-safaris': 'Walking safaris', 'cultural-encounters': 'Cultural encounters', 'bush-dining': 'Bush dining & sundowners', 'family-safaris': 'Family safaris', honeymoons: 'Honeymoons & bush and beach', photography: 'Photography safaris' };
-  var interest = NAMES[q.get('dest')] || NAMES[q.get('experience')] || '';
+  var LODGE = (window.WILDARA_LODGES || []).filter(function (l) { return l.id === q.get('stay'); })[0];
+  var interest = NAMES[q.get('dest')] || NAMES[q.get('experience')] || (LODGE ? 'Staying at ' + LODGE.name : '');
   function renderChosen() {
     var box = $('#chosenSafari');
     if (!safari && interest) {

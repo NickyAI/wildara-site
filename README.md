@@ -4,7 +4,7 @@ The "Wild Within" website for Wildara Africa Safaris, a private safari company i
 
 ## Structure
 
-- `Site/` is the complete, built static website: upload its **contents** to `public_html/`. Clean URLs (`/safaris/<slug>/`, `/destinations/<id>/`, `/journal/<id>/` …), `sitemap.xml`, `robots.txt`, `404.html` and `.htaccess` are all generated.
+- `Site/` is the complete, built static website: upload its **contents** to `public_html/`. Clean URLs (`/safaris/<slug>/`, `/destinations/<id>/`, `/accommodation/<id>/`, `/journal/<id>/` …), `sitemap.xml`, `robots.txt`, `404.html` and `.htaccess` are all generated.
 - `tools/` holds the generator, page templates (`tools/src/`), configuration (`tools/site.json`, `tools/htaccess`), a production-like local server and the test suites.
 
 The original photos, videos, itinerary documents, logo files and brand guide are not included in this repository.
@@ -33,4 +33,4 @@ Pages must be viewed through a web server (the line above, or the live host). Op
 
 ## Pages
 
-Home · Safaris (29 itineraries) · Destinations (9) · Experiences (9) · Our Story · Safari Journal (8 guides) · Contact · Plan my safari · Privacy Policy · Terms & Conditions
+Home · Safaris (29 itineraries) · Destinations (9) · Experiences (9) · Accommodation (21 lodges, camps and hotels) · Our Story · Safari Journal (8 guides) · Contact · Plan my safari · Privacy Policy · Terms & Conditions

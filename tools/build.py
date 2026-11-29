@@ -37,12 +37,24 @@ DEST = load_js_data("content-destinations.js")
 EXP = load_js_data("content-experiences.js")
 JOUR = sorted(load_js_data("content-journal.js"), key=lambda a: a["date"], reverse=True)
 DEST_BY = {d["id"]: d for d in DEST}
+LODGES = json.load(open(os.path.join(TOOLS, "lodges.json")))
+LODGE_BY = {l["id"]: l for l in LODGES}
+IMG_ALT = json.load(open(f"{SITE}/assets/data/img-alt.json"))
+# accommodation areas, in the order a northern-circuit safari reaches them
+REGIONS = [("arusha", "Arusha", "First and last nights, close to Kilimanjaro and Arusha airports."),
+           ("tarangire", "Tarangire", "Wake up minutes from the park gate."),
+           ("karatu", "Karatu & the Crater Highlands", "Green farm country between Lake Manyara and the Ngorongoro Crater."),
+           ("ngorongoro", "Ngorongoro", "On and around the crater rim, for an early descent."),
+           ("serengeti", "Serengeti", "Camps on the plains, from Seronera to the Mara River and Ndutu."),
+           ("zanzibar", "Zanzibar", "Stone Town and the island's northern beaches, after the safari.")]
+REGION_LABEL = {k: v for k, v, _ in REGIONS}
+REGION_NEAR = {"tarangire": "karatu", "ngorongoro": "karatu", "arusha": "karatu", "karatu": "ngorongoro", "serengeti": "ngorongoro", "zanzibar": "arusha"}
 
 ARROW = '<svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 ARROW_SM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 THEME_LABEL = {"migration": "Great Migration", "zanzibar": "Bush & Beach", "culture": "Culture", "bigfive": "Big Five"}
-DETAIL = {"safari": "safaris", "destination": "destinations", "experience": "experiences", "article": "journal"}
-PAGES = ["index", "safaris", "destinations", "experiences", "journal", "story", "contact", "plan", "privacy", "terms"]
+DETAIL = {"safari": "safaris", "destination": "destinations", "experience": "experiences", "article": "journal", "lodge": "accommodation"}
+PAGES = ["index", "safaris", "destinations", "experiences", "accommodation", "journal", "story", "contact", "plan", "privacy", "terms"]
 WARN = []
 
 
@@ -273,6 +285,7 @@ FOOTER = '''<footer class="footer on-dark">
         <ul>
           <li><a href="destinations.html">Destinations</a></li>
           <li><a href="experiences.html">Experiences</a></li>
+          <li><a href="accommodation.html">Accommodation</a></li>
           <li><a href="story.html">Our Story</a></li>
           <li><a href="journal.html">Safari Journal</a></li>
           <li><a href="index.html#seasons">When to go</a></li>
@@ -332,7 +345,7 @@ def scripts(names):
 
 
 # ---------------------------------------------------------------- expansion + URL rewriting
-PAGE_RE = re.compile(r'href="(index|safaris|safari|destinations|destination|experiences|experience|journal|article|story|contact|plan|privacy|terms)\.html(\?[^"#]*)?(#[^"]*)?"')
+PAGE_RE = re.compile(r'href="(index|safaris|safari|destinations|destination|experiences|experience|accommodation|lodge|journal|article|story|contact|plan|privacy|terms)\.html(\?[^"#]*)?(#[^"]*)?"')
 
 
 def clean_url(page, query, frag, root):
@@ -404,11 +417,12 @@ def page(path, source, **p):
 
 
 def build():
+    write_lodges_data()
     # static + listing pages
     NAV = {"index": "home", "safaris": "safaris", "destinations": "destinations", "experiences": "experiences", "journal": "journal", "story": "story", "contact": "contact"}
-    LABEL = {"safaris": "Safaris", "destinations": "Destinations", "experiences": "Experiences", "journal": "Safari Journal", "story": "Our Story",
+    LABEL = {"accommodation": "Accommodation", "safaris": "Safaris", "destinations": "Destinations", "experiences": "Experiences", "journal": "Safari Journal", "story": "Our Story",
              "contact": "Contact", "plan": "Plan my safari", "privacy": "Privacy Policy", "terms": "Terms & Conditions"}
-    OG = {"index": "lone-acacia-herd", "safaris": "zebra-herd", "destinations": "lone-acacia-herd", "experiences": "silhouette-vehicle", "journal": "binocular-girls",
+    OG = {"accommodation": "sunset-acacia", "index": "lone-acacia-herd", "safaris": "zebra-herd", "destinations": "lone-acacia-herd", "experiences": "silhouette-vehicle", "journal": "binocular-girls",
           "story": "giraffe-pair", "contact": "zebras-mist", "plan": "sundowner-couple", "privacy": "zebras-pair", "terms": "lone-tree"}
     for name in PAGES:
         source = src(name)
@@ -433,6 +447,8 @@ def build():
             p["fill"]["destGrid"] = "".join(ccard(f'destination.html?id={d["id"]}', d["hero"], d["kicker"], d["name"], d["excerpt"], f'Explore {d["short"]}', d=i % 3) for i, d in enumerate(DEST))
         if name == "experiences":
             p["fill"]["expGrid"] = "".join(ccard(f'experience.html?id={x["id"]}', x["hero"], x["kicker"], x["title"], x["excerpt"], "Discover", x["category"], d=i % 3) for i, x in enumerate(EXP))
+        if name == "accommodation":
+            acc_listing(p)
         if name == "journal":
             p["fill"]["jGrid"] = "".join(ccard(f'article.html?id={a["id"]}', a["hero"], f'{fmt_date(a["date"])} · {a["readMins"]} min read', a["title"], a["excerpt"], "Read", a["category"], d=i % 3) for i, a in enumerate(JOUR))
         page(path, source, **p)
@@ -445,8 +461,8 @@ def build():
         days = "".join(
             f'<article class="tday is-in" data-day="{d["day"]}"><div class="tday__n" aria-hidden="true">{d["day"]}</div><div class="tday__body">'
             f'<small>Day {d["day"]}{(" · " + e(d["transfer"])) if d["transfer"] else ""}</small><h3>{e(d["title"])}</h3>'
-            f'{("<p>" + e(d["program"]) + "</p>") if d["program"] else ""}{("<span class=tday__stay>" + e(d["stay"]) + "</span>") if d["stay"] else ""}</div></article>'
-            for d in s["itinerary"])
+            f'{("<p>" + e(d["program"]) + "</p>") if d["program"] else ""}{day_stay(s, i)}</div></article>'
+            for i, d in enumerate(s["itinerary"]))
         places = [{"@type": "ListItem", "position": i + 1, "item": {"@type": "Place", "name": n}} for i, n in enumerate(dict.fromkeys(r["k"] for r in s["route"]))]
         trip = {"@context": "https://schema.org", "@type": "TouristTrip", "name": s["title"], "description": trim(" ".join(s["intro"]), 300),
                 "url": f"{BASE}{path}", "image": og_image(s["images"][0]), "provider": {"@id": ORG_ID},
@@ -462,11 +478,12 @@ def build():
              fill={"s-title": e(s["title"]), "sCrumb": f'{s["days"]} days', "sHeroBg": img(s["images"][0], "100vw", "", 'fetchpriority="high"'),
                    "sFacts": "".join(f'<div class="fact"><small>{k}</small><b>{e(v)}</b></div>' for k, v in [("Duration", f'{s["days"]} days'), ("Destinations", s["destinations"]), ("Style", (s["tier"] + " · " if s["tier"] != "Classic" else "") + "Private"), ("From", money(s["from"]) + " pp")]),
                    "overview": f'<span class="eyebrow">Overview</span><p class="tagline" style="margin-top:1.2rem">{e(s["tagline"])}</p>{intro}',
+                   "sAcc": acc_table(s),
                    "sFaq": faq_html(s["faqs"]), "subPrice": money(s["from"]), "bTitle": e(s["title"]),
                    "bPrice": money(two_price(s)), "bTotal": money(two_price(s) * max(2, min(g for g, _ in s["prices"])))})
         # timeline days are appended after the line element
         tl = SITE + path + "index.html"
-        h = open(tl).read().replace('<div class="timeline__line"><span></span></div></div>', '<div class="timeline__line"><span></span></div>' + days.replace('class=tday__stay', 'class="tday__stay"') + '</div>', 1)
+        h = open(tl).read().replace('<div class="timeline__line"><span></span></div></div>', '<div class="timeline__line"><span></span></div>' + rewrite(days, "../../") + '</div>', 1)
         open(tl, "w").write(h)
 
     # destinations
@@ -496,6 +513,11 @@ def build():
                    "eMoments": "".join(f'<div class="moment"><h3>{e(m["title"])}</h3><p>{e(m["text"])}</p></div>' for m in x["moments"]),
                    "eFaq": faq_html(x["faqs"])})
 
+    # accommodation
+    t = src("lodge")
+    for l in LODGES:
+        lodge_page(t, l)
+
     # journal articles
     t = src("article")
     for a in JOUR:
@@ -522,6 +544,229 @@ def build():
     page("/404.html", src("404"), root="/", title=f"Page not found | {BRAND}", desc="This page could not be found.", noindex=True,
          og=CFG["default_og_image"])
     built.pop() if built and built[-1][0] == "/404.html" else None
+
+
+# ---------------------------------------------------------------- accommodation
+BASIS = {"Full Board": ("full board", "breakfast, lunch and dinner"), "Half Board": ("half board", "breakfast and dinner")}
+
+
+def plural(n, one, many=None):
+    return f"{n} {one if n == 1 else (many or one + 's')}"
+
+
+def join_and(items):
+    items = list(items)
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+
+
+def lodge_usage(lid):
+    """[(safari, nights here, [meal bases])] for every itinerary that stays at this lodge, shortest first."""
+    out = []
+    for s in sorted(SAF, key=lambda s: (s["days"], s["from"])):
+        rows = [a for a in s["accommodation"] if a.get("lodge") == lid]
+        if rows:
+            nights = sum(int(a["nights"]) for a in rows if str(a["nights"]).strip().isdigit())
+            out.append((s, nights, sorted({a["basis"].strip().title() for a in rows})))
+    return out
+
+
+def nights_range(use):
+    ns = sorted({n for _, n, _ in use if n})
+    if not ns:
+        return ""
+    return plural(ns[0], "night") if len(ns) == 1 else f"{ns[0]} to {ns[-1]} nights"
+
+
+def basis_label(use):
+    bs = sorted({b for _, _, x in use for b in x})
+    return " or ".join(BASIS.get(b, (b.lower(),))[0] for b in bs).capitalize()
+
+
+def slider_html(images, caption):
+    """Same markup as WA.sliderHTML in main.js (initialised there with WA.initSlider)."""
+    n = len(images)
+    slides = "".join(f'<figure class="slide" tabindex="0" data-cursor="View" data-full="assets/img/{im}-l.webp">'
+                     + img(im, "(max-width: 760px) 82vw, 460px", IMG_ALT.get(im, caption)) + "</figure>" for im in images)
+    return ('<div class="slider"><div class="slider__track">' + slides + '</div><div class="slider__bar">'
+            f'<span class="slider__count"><span data-cur>01</span> / {n:02d}</span><div class="slider__btns">'
+            '<button class="round-btn dark" type="button" data-prev aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>'
+            '<button class="round-btn dark" type="button" data-next aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div></div>')
+
+
+def lodge_card(l, d=None):
+    n = len(lodge_usage(l["id"]))
+    return ccard(f'lodge.html?id={l["id"]}', l["hero"], f'{l["type"]} · {REGION_LABEL[l["region"]]}', l["name"], l["summary"],
+                 "View this stay", plural(n, "itinerary", "itineraries"), d=d)
+
+
+def acc_table(s):
+    """Itinerary lodge table, pre-rendered with links to each stay's page."""
+    rows = "".join(f'<tr><td><a class="acc-link" href="lodge.html?id={a["lodge"]}">{e(a["name"])}</a></td><td>{e(a["loc"])}</td>'
+                   f'<td>{e(a["nights"])}</td><td>{e(a["basis"])}</td></tr>' for a in s["accommodation"])
+    return ('<thead><tr><th scope="col">Accommodation</th><th scope="col">Location</th><th scope="col">Nights</th><th scope="col">Meal basis</th></tr></thead>'
+            f"<tbody>{rows}</tbody>")
+
+
+ACC_FAQS = [
+    {"q": "Which lodges and camps do Wildara safaris use?",
+     "a": f"Our itineraries use {len(LODGES)} places to stay across northern Tanzania and Zanzibar: hotels and lodges in Arusha and Karatu, tented camps near Tarangire, on the Ngorongoro crater rim and across the Serengeti, and hotels in Stone Town and on Zanzibar's northern beaches. Each itinerary page lists exactly where you sleep each night."},
+    {"q": "What is the difference between full board and half board?",
+     "a": "Full board includes breakfast, lunch and dinner, and half board includes breakfast and dinner. Camps and lodges in and around the parks are booked on full board, often with a picnic lunch on game drive days. Hotels in Arusha and on Zanzibar are usually booked on half board."},
+    {"q": "Can we upgrade or choose a different lodge?",
+     "a": "Yes. Every itinerary is a starting point. If you would like a more exclusive camp, a family tent or a particular lodge, tell us when you enquire and we will build it into your proposal, subject to availability, and adjust the price to match."},
+    {"q": "What are the tented camps like?",
+     "a": "Most of the tented camps on our itineraries have private en-suite bathrooms and proper beds, and each camp's page lists its facilities. Sleeping under canvas, with the sounds of the bush around you at night, is one of the most memorable parts of a safari."},
+    {"q": "Is there Wi-Fi at the lodges?",
+     "a": "Several of the places we use offer Wi-Fi, and each stay's page notes it where the property does. In the remote parks, expect connections to be slower and less reliable than at home."},
+]
+
+
+def acc_listing(p):
+    ordered = [l for k, _, _ in REGIONS for l in LODGES if l["region"] == k]
+    p["fill"]["accTabs"] = "".join(f'<a class="chip" href="#area-{k}">{e(v)}</a>' for k, v, _ in REGIONS)
+    groups = ""
+    for k, label, line in REGIONS:
+        ls = [l for l in LODGES if l["region"] == k]
+        groups += (f'<div class="acc-group" id="area-{k}"><div class="acc-group__head"><h3 class="h3">{e(label)}</h3><p>{e(line)}</p>'
+                   f'<span class="acc-group__n">{plural(len(ls), "stay")}</span></div><div class="cgrid">{"".join(lodge_card(l, i % 3) for i, l in enumerate(ls))}</div></div>')
+    p["fill"]["accGroups"] = groups
+    p["fill"]["accLead"] = (f"The {len(LODGES)} lodges, tented camps and hotels on our itineraries, from the Serengeti plains and the crater rim "
+                            "to Arusha and the Zanzibar coast.")
+    p["fill"]["accFaq"] = faq_html(ACC_FAQS)
+    p["ld"] += [ld({"@context": "https://schema.org", "@type": "ItemList", "name": "Safari accommodation on Wildara Africa Safaris itineraries",
+                    "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f'{BASE}/accommodation/{l["id"]}/', "name": l["name"]}
+                                        for i, l in enumerate(ordered)]}),
+                ld_faq(ACC_FAQS)]
+
+
+def lodge_faqs(l, use, dests):
+    name, n = l["name"], len(use)
+    first = re.match(r"(.+?[.!?])(\s|$)", l["body"][0]).group(1)
+    near = join_and([d["short"] for d in dests]) if dests else ""
+    titles = [f'{s["days"]}-day {s["title"]}' for s, _, _ in use]
+    if n == 1:
+        which = f"{name} is part of our {titles[0]} itinerary."
+    elif n <= 3:
+        which = f"{name} is part of {n} of our itineraries: the {join_and(titles)}."
+    else:
+        which = f"{name} is part of {n} of our itineraries, including the {join_and(titles[:3])}."
+    fb = sum(1 for _, _, b in use if "Full Board" in b)
+    hb = sum(1 for _, _, b in use if "Half Board" in b)
+    if fb and hb:
+        meal = (f"On our itineraries, {name} is booked on a full board basis (breakfast, lunch and dinner) on {plural(fb, 'itinerary', 'itineraries')} "
+                f"and on half board (breakfast and dinner) on {plural(hb, 'itinerary', 'itineraries')}.")
+    elif fb:
+        meal = f"On our itineraries, {name} is booked on a full board basis, which includes breakfast, lunch and dinner. On game drive days, lunch is often a picnic in the park."
+    else:
+        meal = f"On our itineraries, {name} is booked on a half board basis, which includes breakfast and dinner, leaving lunch free."
+    nr = nights_range(use)
+    faqs = [
+        {"q": f"Where is {name}?", "a": first + (f" It is a convenient base for {near}." if near else "")},
+        {"q": f"Which Wildara safaris stay at {name}?", "a": which + " Every night of each journey is listed on its itinerary page."},
+        {"q": f"What meals are included at {name}?", "a": meal},
+        {"q": f"How many nights do our itineraries spend at {name}?",
+         "a": f"Our itineraries spend {nr} here, depending on the route. We can add extra nights if you would like more time in the area."},
+    ]
+    if l.get("season"):
+        faqs.append({"q": f"When is {name} open?", "a": f"{name} is a seasonal camp, open from {l['season']}. Outside those months we plan the route around other camps."})
+    faqs.append({"q": f"Can we stay at {name} on a tailor-made safari?",
+                 "a": f"Yes. Tell us when you enquire and we will check availability and build {name} into your proposal, or suggest a similar alternative if it is full. "
+                      "We can also upgrade any night to a more exclusive camp."})
+    return faqs
+
+
+def lodge_page(t, l):
+    path = f'/accommodation/{l["id"]}/'
+    use = lodge_usage(l["id"])
+    if not use:
+        WARN.append(f'{l["name"]} is not used on any itinerary')
+    n, region = len(use), REGION_LABEL[l["region"]]
+    dests = [DEST_BY[d] for d in l["dests"] if d in DEST_BY]
+    facts = [("Type", l["type"] + (f' · {l["category"]}' if l.get("category") else "")), ("Location", l["area"])]
+    if l.get("season"):
+        facts.append(("Open", l["season"]))
+    facts += [("Meal basis", basis_label(use)), ("Typical stay", nights_range(use)), ("On our safaris", plural(n, "itinerary", "itineraries"))]
+    plan = "".join(f'<li><a href="safari.html?id={s["id"]}">{e(s["title"])}</a><span>{s["days"]} days · {plural(nts, "night")} here · {e(" or ".join(BASIS.get(b, (b,))[0] for b in bs))}</span></li>'
+                   for s, nts, bs in use)
+    more = [x for x in LODGES if x["region"] == l["region"] and x["id"] != l["id"]]
+    if len(more) < 3:
+        more += [x for x in LODGES if x["region"] == REGION_NEAR.get(l["region"]) and x not in more]
+    faqs = lodge_faqs(l, use, dests)
+    credit = "Photography from Zanzibar" if l["region"] == "zanzibar" else "Photography from our safaris in northern Tanzania"
+    page(path, t, nav="", og=l["hero"], hero=l["hero"], og_alt=l["name"],
+         title=fit_title(f'{l["name"]} · {region} Safari Accommodation | Wildara', f'{l["name"]}, {region} | Wildara Africa Safaris',
+                         f'{l["name"]}, {region} | Wildara', f'{l["name"]} | Wildara'),
+         desc=trim(f'{l["name"]}: {l["summary"]} Facilities, meal basis and the {plural(n, "Wildara safari")} that stay here.'),
+         body_attrs=f'data-id="{e(l["id"])}"',
+         ld=[ld_breadcrumb([("Home", "/"), ("Accommodation", "/accommodation/"), (l["name"], path)]), ld_faq(faqs)],
+         fill={"hBg": img(l["hero"], "100vw", "", 'fetchpriority="high"'), "hTitle": e(l["name"]), "hCrumb": e(l["name"]),
+               "hKicker": e(f'{l["type"]} · {region}'), "hLead": e(l["summary"]), "hCredit": credit,
+               "lIntro": "".join(f'<p{" class=first" if i == 0 else ""}>{e(x)}</p>' for i, x in enumerate(l["body"])),
+               "lGallery": slider_html([l["hero"]] + l["images"], l["name"]), "lGalleryNote": credit + ".",
+               "lFacts": "".join(f'<div><small>{k}</small><b>{e(v)}</b></div>' for k, v in facts if v),
+               "lFeatures": "".join(f"<li>{e(x)}</li>" for x in l["features"]),
+               "lPlanTitle": f'On {plural(n, "itinerary", "itineraries")}', "lPlan": plan,
+               "safCount": f'{plural(n, "journey")} {"stays" if n == 1 else "stay"} at {e(l["name"])}',
+               "lTrack": "".join(card(s) for s, _, _ in use),
+               "lDest": "".join(ccard(f'destination.html?id={d["id"]}', d["hero"], d["kicker"], d["name"], d["excerpt"], f'Explore {d["short"]}', d=i % 3)
+                                for i, d in enumerate(dests[:3])),
+               "lFaq": faq_html(faqs),
+               "lMore": "".join(lodge_card(x, i) for i, x in enumerate(more[:3]))})
+
+
+STAY_ICON = {
+    "camp": '<path d="M3 20 12 5l9 15z"/><path d="M12 5v15M9.5 20 12 15l2.5 5"/><path d="M2 20h20"/>',
+    "lodge": '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
+    "hotel": '<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/><path d="M11 21v-3h2v3"/>',
+    "beach": '<path d="M12 20V10"/><path d="M12 10c-1-3-4-4-7-3 2 0 4 1 5 3"/><path d="M12 10c1-3 4-4 7-3-2 0-4 1-5 3"/><path d="M12 10c0-3 1-5 3-6"/><path d="M3 20c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/>',
+}
+
+
+def stay_icon(l):
+    t = (l["type"] if l else "").lower()
+    if "camp" in t or "tented" in t or not l:
+        k = "camp" if l else "lodge"
+    elif l["region"] == "zanzibar" and "stone" not in l["area"].lower():
+        k = "beach"
+    elif "hotel" in t or "resort" in t:
+        k = "hotel"
+    else:
+        k = "lodge"
+    return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{STAY_ICON[k]}</svg>'
+
+
+def day_stay(s, i):
+    """'Tonight' card for a day in the itinerary timeline (pre-rendered; safari.js keeps it)."""
+    days = s["itinerary"]
+    d = days[i]
+    if not d.get("stay"):
+        return ""
+    key = lambda x: x.get("lodge") or x.get("stay")
+    start = i
+    while start > 0 and key(days[start - 1]) == key(d):
+        start -= 1
+    end = i
+    while end + 1 < len(days) and key(days[end + 1]) == key(d):
+        end += 1
+    run = end - start + 1
+    label = "Tonight" + (f" · night {i - start + 1} of {run}" if run > 1 else "")
+    l = LODGE_BY.get(d.get("lodge"))
+    if not l:
+        return (f'<div class="tstay tstay--plain"><span class="tstay__ico">{stay_icon(None)}</span>'
+                f'<span class="tstay__txt"><small>{label}</small><b>{e(d["stay"])}</b></span></div>')
+    bases = sorted({a["basis"].strip().title() for a in s["accommodation"] if a.get("lodge") == l["id"]})
+    meta = [l["type"], REGION_LABEL[l["region"]]] + [BASIS.get(b, (b,))[0].capitalize() for b in bases[:1]]
+    thumb = (f'<span class="tstay__thumb">{img(l["photo"], "120px", "")}</span>' if l.get("photo")
+             else f'<span class="tstay__ico">{stay_icon(l)}</span>')
+    return (f'<a class="tstay" href="lodge.html?id={l["id"]}">{thumb}'
+            f'<span class="tstay__txt"><small>{label}</small><b>{e(l["name"])}</b><span class="tstay__meta">{e(" · ".join(meta))}</span></span>'
+            f'<span class="tstay__go">View stay {ARROW_SM}</span></a>')
+
+
+def write_lodges_data():
+    """Small id → name list for the planner's ?stay= pre-fill."""
+    data = [{"id": l["id"], "name": l["name"]} for l in LODGES]
+    open(f"{SITE}/assets/js/lodges-data.js", "w").write("window.WILDARA_LODGES=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";")
 
 
 def two_price(s):

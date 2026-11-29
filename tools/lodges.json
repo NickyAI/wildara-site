@@ -1,0 +1,232 @@
+[
+  {
+    "id": "serengeti-classic-view-camp", "name": "Serengeti Classic View Camp", "match": "classic view",
+    "type": "Tented camp", "area": "Central Serengeti, near Seronera", "region": "serengeti", "dests": ["serengeti"],
+    "category": "Mid-range", "hero": "lone-tree", "images": ["cheetah-mound", "lions-resting"],
+    "summary": "Spacious en-suite tents near the Seronera airstrip, in the heart of the park's resident predator country.",
+    "body": [
+      "Serengeti Classic View Camp sits in the central Serengeti near the Seronera airstrip, close to the river valley and the big cats that hunt along it. It is the camp we use most often for nights in the middle of the park.",
+      "The camp is made up of spacious tents with en-suite bathrooms and solar-powered lighting, and some tents have their own private deck. Bush dinners and sundowners can be arranged alongside your game drives, and the easy, unhurried feel makes it a comfortable base for full days on the plains."
+    ],
+    "features": ["Spacious tents with en-suite bathrooms", "Solar-powered lighting", "Private decks on some tents", "Bush dinners and sundowners", "Close to the Seronera airstrip"]
+  },
+  {
+    "id": "kontiki-serengeti-camp", "name": "Kontiki Serengeti Camp", "match": "kon ?tiki",
+    "type": "Tented camp", "area": "Central Serengeti, and the north in migration season", "region": "serengeti", "dests": ["serengeti", "mara"],
+    "category": "", "hero": "sunset-acacia", "images": ["lioness-grass", "migration-watchers"],
+    "summary": "A classic canvas camp on the central plains, with game drives starting almost from the door.",
+    "body": [
+      "Kontiki Serengeti Camp is a canvas camp on the central plains that keeps you close to the wilderness. It suits travellers who want the atmosphere of a classic safari camp, with game drives starting almost from the door and the sounds of the bush around you at night.",
+      "During the migration months, Kontiki's seasonal mobile camp is positioned in the northern Serengeti. Mobile camps follow the herds rather than staying fixed, giving a simple, authentic sense of being out in the wilderness with the Mara River nearby."
+    ],
+    "features": ["Classic canvas camp atmosphere", "Central Serengeti location", "Seasonal mobile camp in the north during the migration", "Full board on our itineraries"]
+  },
+  {
+    "id": "mara-heritage-camp", "name": "Mara Heritage Camp", "match": "mara heritage",
+    "type": "Tented camp", "area": "Kogatende, Northern Serengeti", "region": "serengeti", "dests": ["mara"],
+    "category": "Mid-range", "hero": "migration-crossing", "images": ["wildebeest-grass", "elephant-mara"],
+    "summary": "A hilltop camp at Kogatende, within reach of the Mara River during the crossing season.",
+    "body": [
+      "Mara Heritage Camp stands on a hill at Kogatende, surrounded by evergreen trees and looking out over the plains of the northern Serengeti. From July to November the great wildebeest migration moves through this part of the park, and the camp keeps you within reach of the Mara River crossings.",
+      "Tents have private bathrooms with flush toilets, mosquito nets and 24-hour communication devices. Meals are served in the dining area, and there are cosy lounges, a bar and grilling stations for evenings back from the river."
+    ],
+    "features": ["Hilltop setting with views over the northern plains", "Private bathrooms with flush toilets", "Mosquito nets and 24-hour communication devices", "Lounges, bar and grilling stations", "Migration season: July to November"]
+  },
+  {
+    "id": "untamed-migration-camp", "name": "Untamed Migration Camp", "match": "untamed",
+    "type": "Seasonal tented camp", "area": "Ndutu, southern Serengeti", "region": "serengeti", "dests": ["ndutu"],
+    "category": "Mid-range", "season": "December to April", "hero": "wildebeest-walk", "images": ["cheetahs-resting", "ostrich-tree"],
+    "summary": "A seasonal camp at Ndutu that opens for the calving months, close to the herds and their predators.",
+    "body": [
+      "Untamed Migration Camp is a seasonal camp in the Ndutu area, open from December to April when the wildebeest gather on the southern plains to give birth. It keeps you close to the herds and the predators that follow them.",
+      "Accommodation is in tents with private balconies, plush bedding and modern amenities. The camp offers bush dining, and complimentary Wi-Fi is available."
+    ],
+    "features": ["Open December to April for the calving season", "Tents with private balconies", "Plush bedding and modern amenities", "Bush dining", "Complimentary Wi-Fi"]
+  },
+  {
+    "id": "angata-ngorongoro-camp", "name": "Ang'ata Ngorongoro Camp", "match": "ang.?ata",
+    "type": "Tented camp", "area": "Eastern rim of the Ngorongoro Crater", "region": "ngorongoro", "dests": ["ngorongoro", "ndutu"],
+    "category": "Mid-range", "hero": "zebras-mist", "images": ["buffalo-serengeti", "child-binoculars"],
+    "summary": "An intimate camp of eight tents on the crater rim, for an early descent into the Crater.",
+    "body": [
+      "Ang'ata Ngorongoro Camp is set on the eastern side of the Ngorongoro Crater rim. Sleeping on the rim means a short, early descent into the Crater the next morning, when the animals are most active, and cool highland evenings by the fire.",
+      "It is an intimate camp of eight guest tents, including a family tent. Each has an en-suite bathroom with a shower and flush toilet, and a vanity desk."
+    ],
+    "features": ["Eight guest tents, including a family tent", "En-suite bathrooms with showers and flush toilets", "Vanity desks", "On the crater rim for an early descent"]
+  },
+  {
+    "id": "embalakai-ngorongoro-camp", "name": "Embalakai Ngorongoro Camp", "match": "embalakai",
+    "type": "Tented camp", "area": "Ngorongoro Highlands", "region": "ngorongoro", "dests": ["ngorongoro"],
+    "category": "", "hero": "lions-resting", "images": ["zebras-pair", "buffalo-birds"],
+    "summary": "Stylish tents in the forest and grassland of the conservation area, within reach of the Crater.",
+    "body": [
+      "Embalakai Ngorongoro Camp, part of Embalakai Authentic Camps, is set in the highlands of the Ngorongoro Conservation Area, surrounded by forest and grassland. It offers a genuine sense of remoteness and puts you within reach of the Crater for an early start.",
+      "The tents have private bathrooms and a choice of king-size or twin beds. You can unwind in the lounge with complimentary Tanzanian coffee, meals are served in the camp's dining area, and evenings end around the campfire. Wi-Fi and a 24-hour front desk are available."
+    ],
+    "features": ["Tents with private bathrooms", "King-size or twin beds", "Lounge with complimentary Tanzanian coffee", "Campfire", "Wi-Fi and 24-hour front desk"]
+  },
+  {
+    "id": "lake-burunge-tented-lodge", "name": "Lake Burunge Tented Lodge", "match": "burunge",
+    "type": "Tented lodge", "area": "Lake Burunge, 10 minutes from Tarangire", "region": "tarangire", "dests": ["tarangire"],
+    "category": "", "hero": "elephant-herd", "images": ["giraffes-tall", "elephants-pair"],
+    "summary": "Permanent tents near Lake Burunge, only ten minutes from Tarangire National Park.",
+    "body": [
+      "Lake Burunge Tented Lodge is set near the shores of Lake Burunge, only about ten minutes from Tarangire National Park. Staying this close lets you enter the park early and come back to evening light over the lake and the savannah.",
+      "The lodge has 30 permanent tents with en-suite facilities, including six family tents made up of two interconnected rooms."
+    ],
+    "features": ["30 permanent tents with en-suite facilities", "Six family tents with two interconnected rooms", "About 10 minutes from Tarangire National Park"]
+  },
+  {
+    "id": "kankari-lodge", "name": "Kankari Lodge", "match": "kankari",
+    "type": "Lodge", "area": "Outskirts of Karatu, Ngorongoro Highlands", "region": "karatu", "dests": ["manyara", "ngorongoro", "tarangire", "eyasi"],
+    "category": "Mid-range", "hero": "sunset-tree", "images": ["giraffe-pair", "zebra-herd"],
+    "summary": "A calm lodge on the edge of Karatu, well placed for Lake Manyara, the Crater and Lake Eyasi.",
+    "body": [
+      "Kankari Lodge is on the outskirts of Karatu town in the Ngorongoro Highlands. Its location makes it an ideal base for exploring Lake Manyara National Park and the Ngorongoro Conservation Area, and a convenient stop after a day in Tarangire.",
+      "It is also the base for our Lake Eyasi cultural day, positioning you well for an early departure to Eyasi and for the Crater or Manyara on the days around it."
+    ],
+    "features": ["Calm setting outside Karatu town", "Convenient for Lake Manyara and the Ngorongoro Crater", "Base for our Lake Eyasi cultural day"]
+  },
+  {
+    "id": "marera-valley-lodge", "name": "Marera Valley Lodge", "match": "marera",
+    "type": "Lodge", "area": "Between Karatu and Rhotia village", "region": "karatu", "dests": ["manyara", "ngorongoro"],
+    "category": "Mid-range", "hero": "silhouette-vehicle", "images": ["elephants-pair", "lone-acacia-herd"],
+    "summary": "A peaceful rural lodge between Karatu and Rhotia, on the road to Ngorongoro and the Serengeti.",
+    "body": [
+      "Marera Valley Lodge lies between Karatu town and Rhotia village, just off the main road to Ngorongoro and the Serengeti. It is a natural overnight stop on the way into the parks or on the way back.",
+      "Set in the green countryside around Karatu, it offers a calm, rural base close to Lake Manyara and the Crater, and a peaceful place to rest after a game drive."
+    ],
+    "features": ["Rural setting between Karatu and Rhotia", "On the main road to Ngorongoro and the Serengeti", "Close to Lake Manyara and the Crater"]
+  },
+  {
+    "id": "olea-farm-lodge", "name": "Olea Farm Lodge", "match": "olea",
+    "type": "Lodge", "area": "Karatu", "region": "karatu", "dests": ["manyara", "ngorongoro", "tarangire"],
+    "category": "Mid-range", "hero": "giraffe-pair", "images": ["elephant-herd", "zebras-pair"],
+    "summary": "A tranquil farm lodge with a pool, and family, double and triple rooms.",
+    "body": [
+      "Olea Farm Lodge is a tranquil retreat in the heart of Karatu, surrounded by green landscapes and wide views. It is convenient for the Ngorongoro Crater, Lake Manyara National Park and Tarangire National Park.",
+      "Family, double and triple rooms come with private bathrooms, comfortable beds and Wi-Fi, which makes the lodge a practical choice for families and groups. There is an outdoor swimming pool, a restaurant and parking."
+    ],
+    "features": ["Family, double and triple rooms", "Private bathrooms and Wi-Fi", "Outdoor swimming pool", "Restaurant", "Convenient for the Crater, Manyara and Tarangire"]
+  },
+  {
+    "id": "farm-of-dreams-lodge", "name": "Farm of Dreams Lodge", "match": "farm of dreams",
+    "type": "Lodge", "area": "Karatu, on the slopes of the Ngorongoro highlands", "region": "karatu", "dests": ["ngorongoro", "manyara"],
+    "category": "Mid-range", "hero": "sundowner-couple", "images": ["child-binoculars", "buffalo-birds"],
+    "summary": "Rooms with private terraces and a pool, in green farmland a short drive from the Crater gate.",
+    "body": [
+      "Farm of Dreams Lodge is in Karatu, on the south-western slopes below the Ngorongoro Crater, set among the gardens and farmland of the highlands. It is a peaceful, comfortable base a short drive from the Crater gate, ideal for travellers who prefer a lodge setting between game drives.",
+      "Rooms have mosquito nets, en-suite bathrooms and private terraces with safari chairs. Meals are served in the restaurant and lounge bar, and there is a swimming pool with a sun deck, a conference and banquet hall and secure parking."
+    ],
+    "features": ["Rooms with private terraces", "En-suite bathrooms and mosquito nets", "Restaurant and lounge bar", "Swimming pool with sun beds", "Secure parking"]
+  },
+  {
+    "id": "karatu-safari-camp-lodge", "name": "Karatu Safari Camp Lodge", "match": "karatu safari",
+    "type": "Lodge", "area": "Karatu", "region": "karatu", "dests": ["ngorongoro", "manyara"],
+    "category": "", "hero": "boy-vehicle", "images": ["zebra-herd", "giraffes-tall"],
+    "summary": "A relaxed lodge in Karatu with a garden, terrace and bicycles to explore the area.",
+    "body": [
+      "Karatu Safari Camp Lodge is in Karatu, with easy access to the Ngorongoro Crater and Lake Manyara. It suits travellers looking for a relaxed, practical base, and its location keeps transfer times pleasantly short.",
+      "Rooms are comfortable and well equipped, and the restaurant serves a variety of cuisines for different dietary preferences. There is a garden, a shared lounge and a terrace, and bicycles can be rented to explore the surrounding countryside at your own pace."
+    ],
+    "features": ["Restaurant catering to different dietary needs", "Garden, shared lounge and terrace", "Bicycle rental", "Short transfers to the Crater and Manyara"]
+  },
+  {
+    "id": "eileens-tree-inn", "name": "Eileen's Tree Inn", "match": "eileen",
+    "type": "Inn", "area": "Karatu", "region": "karatu", "dests": ["eyasi", "manyara", "ngorongoro"],
+    "category": "Mid-range", "hero": "ostrich-tree", "images": ["sunset-tree", "lone-tree"],
+    "summary": "A relaxed inn in the Crater Highlands town of Karatu, used on our value itineraries.",
+    "body": [
+      "Eileen's Tree Inn is set in the Crater Highlands town of Karatu, and is a relaxed, comfortable choice for leisure travellers.",
+      "It is convenient for Lake Eyasi, Lake Manyara and the Ngorongoro Crater, and keeps the journey to Eyasi manageable. We use it on our value-focused itineraries for its friendly atmosphere between days of exploring."
+    ],
+    "features": ["In Karatu, in the Crater Highlands", "Convenient for Eyasi, Manyara and the Crater", "Friendly, relaxed atmosphere"]
+  },
+  {
+    "id": "gold-crest-hotel-arusha", "name": "Gold Crest Hotel Arusha", "match": "gold ?crest",
+    "type": "Hotel", "area": "Central Arusha", "region": "arusha", "dests": ["arusha"],
+    "category": "Four-star hotel", "hero": "giraffes-tall", "images": ["binocular-girls", "elephant-vehicle"],
+    "summary": "A four-star hotel near the centre of Arusha, with a pool, gym and airport shuttle.",
+    "body": [
+      "Gold Crest Hotel Arusha is a four-star hotel near the heart of Arusha, a practical and comfortable base for the first or last night of a safari.",
+      "Rooms are spacious and air-conditioned, with a minibar, tea and coffee facilities and a flat-screen TV. The on-site restaurant serves a variety of dishes, including halal options. There is a swimming pool, a gym and complimentary Wi-Fi, along with ample parking and an executive airport shuttle."
+    ],
+    "features": ["Spacious air-conditioned rooms", "Restaurant with halal dishes", "Swimming pool and gym", "Complimentary Wi-Fi", "Executive airport shuttle"]
+  },
+  {
+    "id": "kibo-palace-hotel", "name": "Kibo Palace Hotel", "match": "kibo palace",
+    "type": "Hotel", "area": "Arusha town", "region": "arusha", "dests": ["arusha"],
+    "category": "Four-star hotel", "hero": "elephant-vehicle", "images": ["giraffe-pair", "sundowner-couple"],
+    "summary": "A four-star city hotel near the Arusha International Conference Centre, with 77 rooms and suites.",
+    "body": [
+      "Kibo Palace Hotel opened in 2006 and is well placed in Arusha, close to the Arusha International Conference Centre, the United Nations offices and the East African Community headquarters. It is a convenient stay for arrivals and departures, close to the town's restaurants and shops.",
+      "The hotel has 77 rooms and suites with modern amenities. Meals are served at the Kilimanjaro Restaurant and by the pool."
+    ],
+    "features": ["77 rooms and suites", "Kilimanjaro Restaurant and poolside dining", "Swimming pool", "Central location near the AICC"]
+  },
+  {
+    "id": "arusha-planet-lodge", "name": "Arusha Planet Lodge", "match": "planet lodge",
+    "type": "Lodge", "area": "Arusha", "region": "arusha", "dests": ["arusha"],
+    "category": "Mid-range", "hero": "binocular-girls", "images": ["giraffes-tall", "zebras-mist"],
+    "summary": "Chalets decorated with African design, in a green and peaceful corner of Arusha.",
+    "body": [
+      "Arusha Planet Lodge is a relaxed lodge in Arusha, surrounded by greenery. It suits travellers looking for a calm place to rest before setting out for the parks, or after returning from the bush.",
+      "Accommodation is in chalets, each decorated with African design for a peaceful immersion in the colours and culture of Tanzania."
+    ],
+    "features": ["Chalets with African decor", "Green, peaceful setting", "Convenient for arrival and departure nights"]
+  },
+  {
+    "id": "fun-retreat-resort", "name": "Fun Retreat Resort", "match": "fun retreat",
+    "type": "Resort", "area": "Arusha", "region": "arusha", "dests": ["arusha"],
+    "category": "", "hero": "boy-vehicle", "images": ["sundowner-couple", "child-binoculars"],
+    "summary": "A family-friendly resort in Arusha with play areas, a spa, yoga and garden-view rooms.",
+    "body": [
+      "The Fun Retreat is a resort in Arusha that lives up to its name, with large indoor and outdoor entertainment and play areas that make it a good choice for families.",
+      "Rooms have garden views, air conditioning, a TV, a minibar, tea and coffee facilities, a desk, international plug adapters and free Wi-Fi. There is a multi-cuisine restaurant, a bar and a terrace for coffee with a view. An Ayurvedic spa offers therapeutic treatments, and yoga and meditation classes are available."
+    ],
+    "features": ["Indoor and outdoor play areas", "Garden-view, air-conditioned rooms", "Multi-cuisine restaurant, bar and terrace", "Ayurvedic spa", "Yoga and meditation classes"]
+  },
+  {
+    "id": "tembo-house-hotel", "name": "Tembo House Hotel", "match": "tembo house",
+    "type": "Hotel", "area": "Stone Town waterfront, Zanzibar", "region": "zanzibar", "dests": ["zanzibar"],
+    "category": "", "hero": "zanzibar-dhow", "images": ["zanzibar-pier", "zanzibar-aerial"],
+    "summary": "A waterfront hotel in Stone Town, a short walk from the Old Fort and the House of Wonders.",
+    "body": [
+      "Tembo House Hotel is on the waterfront in Stone Town, within walking distance of the Old Fort and the House of Wonders, which makes it a perfect base for exploring the old town.",
+      "Rooms are decorated with carved wooden furniture and a Swahili four-poster bed, with a seating area, TV and air conditioning, and a bathroom with a shower and a traditional hammam bath."
+    ],
+    "features": ["Waterfront location in Stone Town", "Walking distance to the Old Fort and the House of Wonders", "Swahili four-poster beds and carved furniture", "Hammam baths", "Air conditioning"]
+  },
+  {
+    "id": "smile-beach-hotel", "name": "Smile Beach Hotel", "match": "smiles? beach",
+    "type": "Beach hotel", "area": "Nungwi, northern Zanzibar", "region": "zanzibar", "dests": ["zanzibar"],
+    "category": "", "hero": "zanzibar-turquoise", "images": ["zanzibar-pier", "zanzibar-dhow"],
+    "summary": "A beach hotel at Nungwi on the northern tip of Zanzibar, for swimming and ocean sunsets.",
+    "body": [
+      "Smile Beach Hotel is a beach hotel in Nungwi, on the northern tip of Zanzibar. It suits travellers who want easy swimming, ocean sunsets and the relaxed, sociable atmosphere of the north coast after their safari."
+    ],
+    "features": ["Beachfront at Nungwi", "Swimming and sunset views", "Relaxed north-coast atmosphere"]
+  },
+  {
+    "id": "villa-kiva", "name": "Villa Kiva", "match": "villa kiva",
+    "type": "Boutique hotel", "area": "Matemwe, north-east Zanzibar", "region": "zanzibar", "dests": ["zanzibar"],
+    "category": "", "hero": "zanzibar-pier", "images": ["zanzibar-turquoise", "zanzibar-aerial"],
+    "summary": "Thirteen bungalow rooms with verandas at Matemwe, facing the reef and Mnemba Atoll.",
+    "body": [
+      "Villa Kiva is a peaceful hideaway at Matemwe on the north-east coast of Zanzibar, facing the reef and Mnemba Atoll. It suits travellers looking for calm and quiet, and time to unwind after the safari.",
+      "There are 13 double en-suite rooms in bungalows, each with a private veranda, ceiling fans, air conditioning, satellite TV and Wi-Fi."
+    ],
+    "features": ["13 double en-suite bungalow rooms", "Private verandas", "Air conditioning and ceiling fans", "Satellite TV and Wi-Fi", "Facing the reef and Mnemba Atoll"]
+  },
+  {
+    "id": "zanzibar-magic-boutique-hotel", "name": "Zanzibar Magic Boutique Hotel", "match": "zanzibar magic",
+    "type": "Boutique hotel", "area": "Matemwe, north-east Zanzibar", "region": "zanzibar", "dests": ["zanzibar"],
+    "category": "", "hero": "zanzibar-aerial", "images": ["zanzibar-turquoise", "zanzibar-dhow"],
+    "summary": "A boutique hotel on the white sand beach near Matemwe, with ocean-view terraces and a pool.",
+    "body": [
+      "Zanzibar Magic Boutique Hotel stands on the white sand beach near Matemwe village, on the north-east coast of Zanzibar. Local markets are nearby, and historic Stone Town is within reach for a day.",
+      "Rooms have spacious wooden terraces looking over the beach and the Indian Ocean, with comfortable beds, air conditioning and modern bathrooms. The beachfront restaurant and bar cook with fresh local produce, and there is a swimming pool with sun beds and an outdoor barbecue area."
+    ],
+    "features": ["On the beach near Matemwe village", "Wooden terraces with ocean views", "Beachfront restaurant and bar", "Swimming pool with sun beds", "Outdoor barbecue area"]
+  }
+]

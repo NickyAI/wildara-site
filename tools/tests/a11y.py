@@ -13,7 +13,7 @@ if not os.path.exists(AXE):
     urllib.request.urlretrieve("https://cdnjs.cloudflare.com/ajax/libs/axe-core/4.10.2/axe.min.js", AXE)
 PAGES = ["/?nointro", "/safaris/", "/safaris/7-days-amazing-big-five-wildlife/", "/destinations/", "/destinations/ngorongoro/",
          "/experiences/", "/experiences/hot-air-balloon/", "/journal/", "/journal/what-to-pack-for-safari/",
-         "/story/", "/contact/", "/plan/", "/privacy/", "/terms/", "/missing-page/"]
+         "/accommodation/", "/accommodation/zanzibar-magic-boutique-hotel/", "/story/", "/contact/", "/plan/", "/privacy/", "/terms/", "/missing-page/"]
 
 
 async def main():

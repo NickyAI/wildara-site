@@ -16,7 +16,7 @@ Companion documents: `DEPLOYMENT.md`, `SEO_AUDIT.md`, `RESPONSIVE_QA.md`.
 | State | Local, per-page vanilla JS; URL query string for listing filters. |
 | Deployment | Static files on Hostinger (LiteSpeed + `.htaccess`). |
 
-## Route map (66 routes, all verified by direct load + refresh)
+## Route map (88 routes, all verified by direct load + refresh; accommodation added 30 Nov 2026)
 
 | Route | Source | Type | Indexable | Status |
 |---|---|---|---|---|
@@ -25,6 +25,7 @@ Companion documents: `DEPLOYMENT.md`, `SEO_AUDIT.md`, `RESPONSIVE_QA.md`.
 | `/safaris/<slug>/` ×29 | `src/safari.html` + `safaris.json` | generated | yes | ✅ 200 |
 | `/destinations/`, `/destinations/<id>/` ×9 | `src/destinations.html`, `src/destination.html` | static / generated | yes | ✅ 200 |
 | `/experiences/`, `/experiences/<id>/` ×9 | `src/experiences.html`, `src/experience.html` | static / generated | yes | ✅ 200 |
+| `/accommodation/`, `/accommodation/<id>/` ×21 | `src/accommodation.html`, `src/lodge.html` + `tools/lodges.json` | static / generated | yes | ✅ 200 |
 | `/journal/`, `/journal/<id>/` ×8 | `src/journal.html`, `src/article.html` | static / generated | yes | ✅ 200 |
 | `/story/` `/contact/` `/plan/` `/privacy/` `/terms/` | `src/*.html` | static | yes | ✅ 200 |
 | `/404.html` | `src/404.html` | served for unknown URLs | no (`noindex`) | ✅ 404 status |
@@ -78,8 +79,9 @@ There are no runtime environment variables (static site). Configuration lives in
 
 | Command | Result |
 |---|---|
-| `python3 tools/build.py` | 65 indexable pages + 404, sitemap, robots, .htaccess, no warnings |
-| `python3 tools/tests/smoke.py` | 66 URLs × desktop + mobile, **0 failures** |
+| `python3 tools/build.py` | 87 indexable pages + 404, sitemap, robots, .htaccess, no warnings |
+| `python3 tools/tests/smoke.py` | 88 URLs × desktop + mobile, **0 failures** |
+| `python3 tools/tests/mobile.py` | 88 URLs × 320/360/390/430 px: overflow, 44 px tap targets, 12 px text, 16 px fields, **0 findings** |
 | `python3 tools/tests/links.py` | 262 internal URLs, **0 broken, 0 orphans** |
 | `python3 tools/tests/seo.py` | **0 errors, 0 warnings** |
 | `python3 tools/tests/a11y.py` | **0 axe violations** |

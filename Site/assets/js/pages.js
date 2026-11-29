@@ -96,7 +96,11 @@
     $('#dSeasons').innerHTML = d.seasons.map(function (s, i) { return '<div class="scard2" data-reveal style="--d:' + i + '"><small>' + esc(s.period) + '</small><h3>' + esc(s.title) + '</h3><p>' + esc(s.text) + '</p></div>'; }).join('');
     $('#dWhen').innerHTML = WHEN[d.id].map(function (v, i) { return '<div class="whenbar__m"><span class="lvl lvl-' + v + '"></span><small>' + MONL[i].slice(0, 3) + '</small><span class="sr-only">' + LEVEL[v] + '</span></div>'; }).join('');
     WA.map($('#dMap'), { mode: 'focus', focus: d.mapKeys, label: 'Map showing ' + d.name, link: function (k) { var t = DEST.filter(function (x) { return x.mapKeys.indexOf(k) > -1; })[0]; return t ? WA.link('destinations', t.id) : null; } });
-    $('#dStay').innerHTML = d.stay.map(function (s, i) { return '<div class="stay" data-reveal style="--d:' + i + '"><small>' + esc(s.type) + '</small><h3>' + esc(s.name) + '</h3><p>' + esc(s.text) + '</p></div>'; }).join('');
+    $('#dStay').innerHTML = d.stay.map(function (s, i) {
+      var inner = '<small>' + esc(s.type) + '</small><h3>' + esc(s.name) + '</h3><p>' + esc(s.text) + '</p>';
+      return s.lodge ? '<a class="stay stay--link" href="' + WA.link('accommodation', s.lodge) + '" data-reveal style="--d:' + i + '">' + inner + '<span class="link-u">View this stay ' + WA.ARROW + '</span></a>'
+        : '<div class="stay" data-reveal style="--d:' + i + '">' + inner + '</div>';
+    }).join('');
     var saf = destSafaris(d);
     $('#safCount').textContent = saf.length ? saf.length + ' journeys include ' + d.short : '';
     track('dTrack', saf);
@@ -225,6 +229,15 @@
     }, { passive: true });
   }
 
-  var R = { destinations: destinations, destination: destination, experiences: experiences, experience: experience, journal: journal, article: article };
+  /* ---------- accommodation (content pre-rendered by tools/build.py) ---------- */
+  function lodge() {
+    $$('[data-stay-plan]').forEach(function (a) { a.href = WA.link('plan', null, 'stay=' + PAGE_ID); });
+    var g = $('#lGallery'); if (g) WA.initSlider(g);
+    var t = $('#lTrack'), sec = t && t.closest('section');
+    if (t) WA.initTrack(t, $('[data-track-prev]', sec), $('[data-track-next]', sec), $('.track__progress span', sec));
+    subnav();
+  }
+
+  var R = { destinations: destinations, destination: destination, experiences: experiences, experience: experience, journal: journal, article: article, lodge: lodge };
   if (R[page]) { R[page](); WA.observe(document); }
 })();

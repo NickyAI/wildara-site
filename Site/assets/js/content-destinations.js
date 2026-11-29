@@ -100,12 +100,14 @@ window.WILDARA_DESTINATIONS = [
    {
     "name": "Serengeti Classic View Camp",
     "type": "Tented camp · Central Serengeti",
-    "text": "Set near the Seronera airstrip in the heart of the park, this camp places you close to the river valley and its resident predators. Spacious en-suite tents and an easy, unhurried feel make it a comfortable base for full days on the plains."
+    "text": "Set near the Seronera airstrip in the heart of the park, this camp places you close to the river valley and its resident predators. Spacious en-suite tents and an easy, unhurried feel make it a comfortable base for full days on the plains.",
+    "lodge": "serengeti-classic-view-camp"
    },
    {
     "name": "Kontiki Serengeti Camp",
     "type": "Tented camp · Central Serengeti",
-    "text": "A canvas camp in the central plains that keeps you close to the wilderness. It suits travellers who want the atmosphere of a classic safari camp, with game drives starting almost from the door and the sounds of the bush around you at night."
+    "text": "A canvas camp in the central plains that keeps you close to the wilderness. It suits travellers who want the atmosphere of a classic safari camp, with game drives starting almost from the door and the sounds of the bush around you at night.",
+    "lodge": "kontiki-serengeti-camp"
    }
   ],
   "tips": [
@@ -245,12 +247,14 @@ window.WILDARA_DESTINATIONS = [
    {
     "name": "Mara Heritage Camp",
     "type": "Tented camp · Northern Serengeti",
-    "text": "A canvas camp in the northern Serengeti that keeps you within reach of the Mara River during the crossing season. It suits travellers who want to be close to the action, with the hills and plains of the north around them."
+    "text": "A canvas camp in the northern Serengeti that keeps you within reach of the Mara River during the crossing season. It suits travellers who want to be close to the action, with the hills and plains of the north around them.",
+    "lodge": "mara-heritage-camp"
    },
    {
     "name": "Kontiki Serengeti Mobile Camp",
     "type": "Mobile tented camp · Northern Serengeti",
-    "text": "A seasonal mobile camp positioned in the north during the migration months. Mobile camps follow the herds rather than staying fixed, giving a simple, authentic sense of being out in the wilderness with the river nearby."
+    "text": "A seasonal mobile camp positioned in the north during the migration months. Mobile camps follow the herds rather than staying fixed, giving a simple, authentic sense of being out in the wilderness with the river nearby.",
+    "lodge": "kontiki-serengeti-camp"
    }
   ],
   "tips": [
@@ -390,12 +394,14 @@ window.WILDARA_DESTINATIONS = [
    {
     "name": "Untamed Migration Camp",
     "type": "Seasonal tented camp · Ndutu",
-    "text": "A seasonal camp in the Ndutu area that opens for the calving months, roughly December to April. Spacious tents with private balconies look out over the plains, keeping you close to the herds and the predators that follow them."
+    "text": "A seasonal camp in the Ndutu area that opens for the calving months, roughly December to April. Spacious tents with private balconies look out over the plains, keeping you close to the herds and the predators that follow them.",
+    "lodge": "untamed-migration-camp"
    },
    {
     "name": "Ang'ata Ngorongoro Camp",
     "type": "Tented camp · Ngorongoro Highlands",
-    "text": "Set on the eastern side of the crater rim, this intimate camp is the natural next stop after Ndutu. Overnighting on the rim allows an early descent into the Crater the following morning, when the animals are most active."
+    "text": "Set on the eastern side of the crater rim, this intimate camp is the natural next stop after Ndutu. Overnighting on the rim allows an early descent into the Crater the following morning, when the animals are most active.",
+    "lodge": "angata-ngorongoro-camp"
    }
   ],
   "tips": [
@@ -535,17 +541,20 @@ window.WILDARA_DESTINATIONS = [
    {
     "name": "Ang'ata Ngorongoro Camp",
     "type": "Tented camp · Crater rim",
-    "text": "An intimate camp on the eastern side of the crater rim, with a small number of en-suite tents, including a family tent. Sleeping on the rim means a short, early descent and cool highland evenings by the fire."
+    "text": "An intimate camp on the eastern side of the crater rim, with a small number of en-suite tents, including a family tent. Sleeping on the rim means a short, early descent and cool highland evenings by the fire.",
+    "lodge": "angata-ngorongoro-camp"
    },
    {
     "name": "Embalakai Ngorongoro Camp",
     "type": "Tented camp · Ngorongoro Highlands",
-    "text": "A camp set in the highlands of the conservation area, surrounded by forest and grassland. It offers a genuine sense of remoteness and puts you within reach of the Crater for an early start."
+    "text": "A camp set in the highlands of the conservation area, surrounded by forest and grassland. It offers a genuine sense of remoteness and puts you within reach of the Crater for an early start.",
+    "lodge": "embalakai-ngorongoro-camp"
    },
    {
     "name": "Farm of Dreams Lodge",
     "type": "Lodge · Karatu",
-    "text": "Set in the green farmland of Karatu, a short drive from the Crater gate. The lodge offers a peaceful, comfortable base among gardens and coffee country, ideal for travellers who prefer a lodge setting between game drives."
+    "text": "Set in the green farmland of Karatu, a short drive from the Crater gate. The lodge offers a peaceful, comfortable base among gardens and coffee country, ideal for travellers who prefer a lodge setting between game drives.",
+    "lodge": "farm-of-dreams-lodge"
    }
   ],
   "tips": [
@@ -686,12 +695,14 @@ window.WILDARA_DESTINATIONS = [
    {
     "name": "Lake Burunge Tented Lodge",
     "type": "Tented lodge · Tarangire",
-    "text": "Set near the shores of Lake Burunge, close to Tarangire, this tented lodge offers a peaceful base surrounded by savannah. Staying nearby lets you enter the park early and enjoy the evening light over the lake and the plains."
+    "text": "Set near the shores of Lake Burunge, close to Tarangire, this tented lodge offers a peaceful base surrounded by savannah. Staying nearby lets you enter the park early and enjoy the evening light over the lake and the plains.",
+    "lodge": "lake-burunge-tented-lodge"
    },
    {
     "name": "Kankari Lodge",
     "type": "Lodge · Karatu",
-    "text": "On the outskirts of Karatu in the Ngorongoro Highlands, this lodge is a convenient stop after a day in Tarangire. It positions you well for Lake Manyara and the Crater the next day, in a calm and comfortable setting."
+    "text": "On the outskirts of Karatu in the Ngorongoro Highlands, this lodge is a convenient stop after a day in Tarangire. It positions you well for Lake Manyara and the Crater the next day, in a calm and comfortable setting.",
+    "lodge": "kankari-lodge"
    }
   ],
   "tips": [
@@ -831,17 +842,20 @@ window.WILDARA_DESTINATIONS = [
    {
     "name": "Marera Valley Lodge",
     "type": "Lodge · Karatu",
-    "text": "Set in the green countryside around Karatu, this lodge offers a calm, rural base close to Manyara and the Crater. It is a peaceful place to rest after a game drive, with views across the farmland and highlands."
+    "text": "Set in the green countryside around Karatu, this lodge offers a calm, rural base close to Manyara and the Crater. It is a peaceful place to rest after a game drive, with views across the farmland and highlands.",
+    "lodge": "marera-valley-lodge"
    },
    {
     "name": "Olea Farm Lodge",
     "type": "Lodge · Karatu",
-    "text": "A tranquil retreat in Karatu with a swimming pool and gardens, convenient for Manyara, the Crater and Tarangire. Family, double and triple rooms make it a practical and comfortable choice for families and groups."
+    "text": "A tranquil retreat in Karatu with a swimming pool and gardens, convenient for Manyara, the Crater and Tarangire. Family, double and triple rooms make it a practical and comfortable choice for families and groups.",
+    "lodge": "olea-farm-lodge"
    },
    {
-    "name": "Karatu Safari Lodge",
+    "name": "Karatu Safari Camp Lodge",
     "type": "Lodge · Karatu",
-    "text": "A comfortable, practical lodge in Karatu, well placed for an early start to Manyara or the Crater. It suits travellers looking for an easy, relaxed base between game drives. Its location keeps transfer times pleasantly short."
+    "text": "A comfortable, practical lodge in Karatu, well placed for an early start to Manyara or the Crater. It suits travellers looking for an easy, relaxed base between game drives. Its location keeps transfer times pleasantly short.",
+    "lodge": "karatu-safari-camp-lodge"
    }
   ],
   "tips": [
@@ -980,12 +994,14 @@ window.WILDARA_DESTINATIONS = [
    {
     "name": "Kankari Lodge",
     "type": "Lodge · Karatu",
-    "text": "On the outskirts of Karatu, Kankari Lodge is the base for our Lake Eyasi cultural day. It positions you well for an early departure to Eyasi and for the Crater or Manyara on the days around it."
+    "text": "On the outskirts of Karatu, Kankari Lodge is the base for our Lake Eyasi cultural day. It positions you well for an early departure to Eyasi and for the Crater or Manyara on the days around it.",
+    "lodge": "kankari-lodge"
    },
    {
-    "name": "Eileen's Trees Inn",
+    "name": "Eileen's Tree Inn",
     "type": "Inn · Karatu",
-    "text": "A relaxed inn in Karatu, convenient for Eyasi, Manyara and the Crater. It suits travellers looking for a simple, comfortable base with a friendly atmosphere between days of exploring. It keeps the journey to Eyasi manageable."
+    "text": "A relaxed inn in Karatu, convenient for Eyasi, Manyara and the Crater. It suits travellers looking for a simple, comfortable base with a friendly atmosphere between days of exploring. It keeps the journey to Eyasi manageable.",
+    "lodge": "eileens-tree-inn"
    }
   ],
   "tips": [
@@ -1126,17 +1142,20 @@ window.WILDARA_DESTINATIONS = [
    {
     "name": "Gold Crest Hotel Arusha",
     "type": "Hotel · Arusha town",
-    "text": "Conveniently located near the centre of Arusha, this hotel offers spacious, air-conditioned rooms, a swimming pool and an on-site restaurant. It is a practical, comfortable base for the first or last night of a safari."
+    "text": "Conveniently located near the centre of Arusha, this hotel offers spacious, air-conditioned rooms, a swimming pool and an on-site restaurant. It is a practical, comfortable base for the first or last night of a safari.",
+    "lodge": "gold-crest-hotel-arusha"
    },
    {
     "name": "Arusha Planet Lodge",
     "type": "Lodge · Arusha town",
-    "text": "A relaxed lodge on the edge of Arusha, surrounded by greenery. It suits travellers looking for a calm place to rest before setting out for the parks or after returning from the bush."
+    "text": "A relaxed lodge on the edge of Arusha, surrounded by greenery. It suits travellers looking for a calm place to rest before setting out for the parks or after returning from the bush.",
+    "lodge": "arusha-planet-lodge"
    },
    {
     "name": "Kibo Palace Hotel",
     "type": "Hotel · Arusha town",
-    "text": "A city hotel in Arusha, well placed for arrivals and departures. It offers a comfortable, convenient stay for travellers who want to be close to the town's restaurants and shops."
+    "text": "A city hotel in Arusha, well placed for arrivals and departures. It offers a comfortable, convenient stay for travellers who want to be close to the town's restaurants and shops.",
+    "lodge": "kibo-palace-hotel"
    }
   ],
   "tips": [
@@ -1275,17 +1294,20 @@ window.WILDARA_DESTINATIONS = [
    {
     "name": "Tembo House Hotel",
     "type": "Hotel · Stone Town",
-    "text": "Set on the waterfront in Stone Town, within walking distance of the Old Fort and the House of Wonders. Rooms are decorated with carved wooden furniture and Swahili four-poster beds, perfect for exploring the old town."
+    "text": "Set on the waterfront in Stone Town, within walking distance of the Old Fort and the House of Wonders. Rooms are decorated with carved wooden furniture and Swahili four-poster beds, perfect for exploring the old town.",
+    "lodge": "tembo-house-hotel"
    },
    {
     "name": "Smile Beach Hotel",
     "type": "Beach hotel · Nungwi",
-    "text": "A beach hotel in Nungwi, on the northern tip of the island. It suits travellers who want easy swimming, ocean sunsets and the relaxed, sociable atmosphere of the north coast."
+    "text": "A beach hotel in Nungwi, on the northern tip of the island. It suits travellers who want easy swimming, ocean sunsets and the relaxed, sociable atmosphere of the north coast.",
+    "lodge": "smile-beach-hotel"
    },
    {
     "name": "Villa Kiva",
     "type": "Boutique hotel · Matemwe",
-    "text": "A peaceful hideaway on the north-east coast at Matemwe, facing the reef and Mnemba Atoll. It suits travellers looking for calm, quiet and time to unwind after the safari. The reef lies just offshore."
+    "text": "A peaceful hideaway on the north-east coast at Matemwe, facing the reef and Mnemba Atoll. It suits travellers looking for calm, quiet and time to unwind after the safari. The reef lies just offshore.",
+    "lodge": "villa-kiva"
    }
   ],
   "tips": [

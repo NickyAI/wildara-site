@@ -36,8 +36,7 @@
 
   /* ---------- timeline ---------- */
   var tl = $('#sTimeline');
-  $$('.tday', tl).forEach(function (n) { n.remove(); });   // replace the pre-rendered days
-  tl.insertAdjacentHTML('beforeend', s.itinerary.map(function (d) {
+  if (!$('.tday', tl)) tl.insertAdjacentHTML('beforeend', s.itinerary.map(function (d) {   // days are normally pre-rendered by tools/build.py
     return '<article class="tday" data-day="' + d.day + '"><div class="tday__n" aria-hidden="true">' + d.day + '</div><div class="tday__body">' +
       '<small>Day ' + d.day + (d.transfer ? ' · ' + esc(d.transfer) : '') + '</small><h3>' + esc(d.title) + '</h3>' + (d.program ? '<p>' + esc(d.program) + '</p>' : '') +
       (d.stay ? '<span class="tday__stay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 20V9l9-6 9 6v11"/><path d="M9 20v-6h6v6"/></svg>' + esc(d.stay) + '</span>' : '') + '</div></article>';
@@ -69,7 +68,7 @@
   var gal = $('#sGallery'); gal.innerHTML = WA.sliderHTML(s.gallery || s.images, s.title); WA.initSlider(gal);
 
   /* ---------- lodges, inclusions ---------- */
-  $('#sAcc tbody').innerHTML = s.accommodation.map(function (a) { return '<tr><td>' + esc(a.name) + '</td><td>' + esc(a.loc) + '</td><td>' + esc(a.nights) + '</td><td>' + esc(a.basis) + '</td></tr>'; }).join('');
+  if (!$('#sAcc tbody tr')) $('#sAcc tbody').innerHTML = s.accommodation.map(function (a) { var n = esc(a.name); return '<tr><td>' + (a.lodge ? '<a class="acc-link" href="' + WA.link('accommodation', a.lodge) + '">' + n + '</a>' : n) + '</td><td>' + esc(a.loc) + '</td><td>' + esc(a.nights) + '</td><td>' + esc(a.basis) + '</td></tr>'; }).join('');
   $('#sInc').innerHTML = s.included.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
   $('#sExc').innerHTML = s.excluded.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
 

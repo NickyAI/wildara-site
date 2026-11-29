@@ -42,6 +42,16 @@ async def main():
         await pg.click(".page-hero [data-plan]"); await pg.wait_for_url("**/plan/**"); await pg.wait_for_timeout(500)
         check("destination CTA pre-fills interest", "Zanzibar" in (await pg.text_content("#chosenSafari")))
 
+        # accommodation: day-by-day "Tonight" cards, lodge table -> stay page -> planner
+        await pg.goto(BASE + "/safaris/7-days-amazing-big-five-wildlife/"); await pg.wait_for_timeout(500)
+        cards = await pg.eval_on_selector_all(".tday a.tstay", "n => n.map(a => a.textContent)")
+        check("day-by-day shows a linked stay card for each night", len(cards) == 6 and "night 2 of 2" in cards[3])
+        await pg.click("#sAcc a.acc-link >> nth=2"); await pg.wait_for_url("**/accommodation/serengeti-classic-view-camp/"); await pg.wait_for_timeout(500)
+        check("itinerary lodge links to its stay page", "Serengeti Classic View Camp" in (await pg.text_content("h1")))
+        check("stay page lists the itinerary", "Amazing Big Five Wildlife" in (await pg.text_content("#lPlan")))
+        await pg.click(".page-hero [data-stay-plan]"); await pg.wait_for_url("**/plan/**"); await pg.wait_for_timeout(500)
+        check("stay CTA pre-fills the planner", "Serengeti Classic View Camp" in (await pg.text_content("#chosenSafari")))
+
         # contact form
         await pg.goto(BASE + "/contact/"); await pg.wait_for_timeout(400)
         await pg.click("#contactForm button[type=submit]"); await pg.wait_for_timeout(150)
