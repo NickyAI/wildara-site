@@ -9,10 +9,10 @@ D = json.load(open(P))
 # keyword -> map node (checked by position in the day title, so order is preserved)
 KEYS = [
     (r"arusha national park", "arushanp"), (r"serval", "arusha"),
-    (r"tarangire", "tarangire"), (r"manyara", "manyara"),
+    (r"tarangire|kuro airstrip", "tarangire"), (r"manyara", "manyara"),
     (r"eyasi", "eyasi"), (r"ndutu|southern serengeti", "ndutu"),
-    (r"northern serengeti|mara heritage", "mara"),
-    (r"central serengeti|serengeti", "serengeti"),
+    (r"northern serengeti|mara heritage|kogatende", "mara"),
+    (r"central serengeti|western serengeti|kirawira|seronera|serengeti", "serengeti"),
     (r"ngorongoro", "ngorongoro"),
     (r"karatu|kankari|farm of dreams|eileen|marera|olea", "karatu"),
     (r"zanzibar|stone town|nungwi|matemwe|villa kiva", "zanzibar"),
@@ -62,8 +62,6 @@ def safari_faqs(s):
     """Itinerary FAQs, written from the safari's own data (shown on the page and in FAQPage JSON-LD)."""
     keys = [r["k"] for r in s["route"]]
     prices = sorted(s["prices"])
-    mn, mx = prices[0][0], prices[-1][0]
-    two = next((p for g, p in prices if g == max(2, mn)), prices[0][1])
     if "mara" in keys:
         when = ("This journey is built around the Mara River crossings in the northern Serengeti, which usually happen between July "
                 "and early October. August and September are the most reliable months. Herds move with the rains, so no date is "
@@ -78,15 +76,33 @@ def safari_faqs(s):
                 "better lodge availability. We will suggest the best dates for what you want to see.")
     lodges = list(dict.fromkeys(a["name"] for a in s["accommodation"]))
     crater = ", the Ngorongoro Crater service fee" if "ngorongoro" in keys else ""
-    end = ("The journey continues by short domestic flight to Zanzibar, and ends with a transfer for your international flight."
-           if "zanzibar" in keys else
-           "On the final day we drop you at the airport about three hours before your international flight.")
+    flights = any("flight" in x.lower() for x in s["included"])
+    first, last = s["itinerary"][0]["title"], s["itinerary"][-1]["title"]
+    if keys and keys[0] == "zanzibar":
+        start = (f"This is a fly-in safari that begins in Zanzibar: on day 1 ({first}) a scheduled domestic flight takes you to the airstrip, where your guide meets you. ")
+        end = ("The last day ends with a flight back to Zanzibar. Flight times are confirmed against the seasonal schedule."
+               if "zanzibar" in last.lower() else
+               "On the last day your guide drives you to Arusha Airport or Kilimanjaro International Airport for your onward flight.")
+    else:
+        start = "Your guide meets you at Kilimanjaro International Airport or Arusha Airport on day 1 and transfers you to your hotel. "
+        end = ("The journey continues by short domestic flight to Zanzibar, and ends with a transfer for your international flight."
+               if "zanzibar" in keys else
+               "On the final day we drop you at the airport about three hours before your international flight.")
+    if prices:
+        mn, mx = prices[0][0], prices[-1][0]
+        two = next((p for g, p in prices if g == max(2, mn)), prices[0][1])
+        cost = (f"Prices are per person in USD and depend on group size: {money(two)} per person for {max(2, mn)} travellers, falling to "
+                f"{money(prices[-1][1])} per person for a group of {mx}. Larger groups are quoted on request. Prices may change before full payment, as set out in our terms and conditions.")
+    else:
+        cost = ("This premium safari is priced on request. The cost depends on your travel dates, lodge availability"
+                + (", flight schedules" if flights else "") + " and the size of your group, so we send a tailored quote, "
+                "usually within one working day. Prices may change before full payment, as set out in our terms and conditions.")
     return [
         {"q": "Is this a private safari?", "a": "Yes. Every Wildara safari is private, so the vehicle, the guide and the pace are yours alone. You travel in a 4x4 Toyota Land Cruiser with a pop-up roof, binoculars, charging points and mineral water on board, with a professional English-speaking guide throughout."},
-        {"q": f"How much does the {s['days']}-day safari cost?", "a": f"Prices are per person in USD and depend on group size: {money(two)} per person for {max(2, mn)} travellers, falling to {money(prices[-1][1])} per person for a group of {mx}. Larger groups are quoted on request. Prices may change before full payment, as set out in our terms and conditions."},
+        {"q": f"How much does the {s['days']}-day safari cost?", "a": cost},
         {"q": "When is the best time to do this safari?", "a": when},
-        {"q": "What is included in the price?", "a": f"Airport transfers, a private 4x4 safari vehicle and guide, all park entrance and conservation fees{crater}, all game drives listed, accommodation on the stated meal basis, picnic lunches on game drives, drinking water and government taxes. International flights, visas, travel insurance, tips and drinks at lodges are not included."},
-        {"q": "Where does the safari start and finish?", "a": "Your guide meets you at Kilimanjaro International Airport or Arusha Airport on day 1 and transfers you to your hotel. " + end},
+        {"q": "What is included in the price?", "a": f"{'Scheduled domestic flights, airport and airstrip' if flights else 'Airport'} transfers, a private 4x4 safari vehicle and guide, all park entrance and conservation fees{crater}, all game drives listed, accommodation on the stated meal basis, {'picnic lunches on game drives, ' if any('picnic' in x.lower() for x in s['included']) else ''}drinking water and government taxes. International flights, visas, travel insurance, tips and drinks at lodges are not included."},
+        {"q": "Where does the safari start and finish?", "a": start + end},
         {"q": "Where will we stay?", "a": f"This itinerary uses {', '.join(lodges)}. Each is chosen for its location, comfort and warm service. If you would like to upgrade to a more exclusive camp or change the style of accommodation, we will happily adjust the proposal."},
         {"q": "Can we change or extend the itinerary?", "a": "Of course. Every itinerary is a starting point. We can add nights, swap parks, include a hot-air balloon flight or walking safari, or add a few days on Zanzibar. Tell us what matters to you and we will reshape the route and the price."},
         {"q": "How do we book, and what deposit is needed?", "a": "Send an enquiry and we will reply with a tailored proposal. A 30% non-refundable deposit confirms your booking, and the balance is due 45 to 60 days before travel. Bookings made within 60 days of travel are paid in full at booking."},
@@ -103,7 +119,10 @@ def lodge_for(name):
     raise SystemExit(f"routes.py: no entry in tools/lodges.json matches accommodation '{name}'")
 
 
+TIER = {"Classic": "Mid-range"}   # the documents grade these itineraries' lodges as mid-range
+
 for s in D:
+    s["tier"] = TIER.get(s["tier"], s["tier"])
     for a in s["accommodation"]:           # canonical names + link to /accommodation/<id>/
         l = lodge_for(a["name"])           # canonical names match their own pattern, so re-runs are stable
         a["name"], a["lodge"] = l["name"], l["id"]
@@ -116,8 +135,8 @@ for s in D:
     route = []
     for d in s["itinerary"]:
         ks = stops_in(d["title"]) or (stops_in(d.get("stay", "")) if d.get("stay") else [])
-        if d["day"] == 1 and (not ks or ks[0] != "arusha"):
-            ks = ["arusha"] + ks          # every journey starts at Arusha / Kilimanjaro
+        if d["day"] == 1 and (not ks or ks[0] not in ("arusha", "zanzibar")):
+            ks = ["arusha"] + ks          # road safaris start at Arusha / Kilimanjaro; fly-ins from Zanzibar
         for k in ks:
             if route and route[-1]["k"] == k:
                 if d["day"] not in route[-1]["days"]:

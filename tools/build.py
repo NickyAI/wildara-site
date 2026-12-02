@@ -43,12 +43,13 @@ IMG_ALT = json.load(open(f"{SITE}/assets/data/img-alt.json"))
 # accommodation areas, in the order a northern-circuit safari reaches them
 REGIONS = [("arusha", "Arusha", "First and last nights, close to Kilimanjaro and Arusha airports."),
            ("tarangire", "Tarangire", "Wake up minutes from the park gate."),
+           ("manyara", "Lake Manyara", "High on the Rift Valley escarpment, between Tarangire and the highlands."),
            ("karatu", "Karatu & the Crater Highlands", "Green farm country between Lake Manyara and the Ngorongoro Crater."),
            ("ngorongoro", "Ngorongoro", "On and around the crater rim, for an early descent."),
            ("serengeti", "Serengeti", "Camps on the plains, from Seronera to the Mara River and Ndutu."),
            ("zanzibar", "Zanzibar", "Stone Town and the island's northern beaches, after the safari.")]
 REGION_LABEL = {k: v for k, v, _ in REGIONS}
-REGION_NEAR = {"tarangire": "karatu", "ngorongoro": "karatu", "arusha": "karatu", "karatu": "ngorongoro", "serengeti": "ngorongoro", "zanzibar": "arusha"}
+REGION_NEAR = {"manyara": "karatu", "tarangire": "karatu", "ngorongoro": "karatu", "arusha": "karatu", "karatu": "ngorongoro", "serengeti": "ngorongoro", "zanzibar": "arusha"}
 
 ARROW = '<svg class="btn__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 ARROW_SM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
@@ -64,7 +65,12 @@ def e(s):
 
 def trim(s, n=155):
     s = re.sub(r"\s+", " ", s).strip()
-    return s if len(s) <= n else s[:s.rfind(" ", 0, n - 1)].rstrip(",;:") + "…"
+    if len(s) <= n:
+        return s
+    end = s.rfind(". ", 0, n)                      # prefer ending on a whole sentence
+    if end > n * 0.55:
+        return s[:end + 1]
+    return s[:s.rfind(" ", 0, n - 1)].rstrip(",;:") + "…"
 
 
 def vhash(rel):
@@ -126,12 +132,19 @@ def loading(attrs):
 
 
 def card(s, sizes="(max-width: 760px) 90vw, 440px"):
-    tag = THEME_LABEL[s["themes"][0]] if s["themes"] else (s["tier"] if s["tier"] != "Classic" else "Private safari")
+    """Same markup as WA.cardHTML in main.js."""
+    price = (f'<small>From</small><b>{money(s["from"])}</b> <i>pp</i>' if s["from"]
+             else '<small>Tailor-made quote</small><b class="is-quote">Price on request</b>')
     return (f'<a class="scard" href="safari.html?id={s["id"]}" data-cursor="Discover" data-id="{e(s["id"])}">' + img(s["images"][0], sizes) +
-            f'<div class="scard__top"><span class="pill">{s["days"]} days</span><span class="pill">{e(tag)}</span></div>'
+            f'<div class="scard__top"><span class="pill">{s["days"]} days</span><span class="scard__tags">'
+            f'{"<span class=pill>Fly-in</span>" if s.get("flyin") else ""}<span class="pill pill--tier" data-tier="{e(s["tier"])}">{e(s["tier"])}</span></span></div>'
             f'<div class="scard__panel glass"><h3>{e(s["title"])}</h3><p class="scard__dest">{e(s["destinations"])}</p>'
-            f'<div class="scard__foot"><div class="scard__price"><small>From</small><b>{money(s["from"])}</b> <i>pp</i></div>'
+            f'<div class="scard__foot"><div class="scard__price">{price}</div>'
             f'<span class="jcard__go">{ARROW_SM}</span></div></div></a>')
+
+
+def order_key(s):
+    return (s["days"], s["from"] or 10 ** 9)
 
 
 def ccard(href, image, meta, title, text, cta="Discover", pill="", cls="", d=None):
@@ -438,9 +451,12 @@ def build():
         else:
             p["ld"].append(ld_breadcrumb([("Home", "/"), (LABEL[name], path)]))
         if name == "safaris":
-            ordered = sorted(SAF, key=lambda s: (s["days"], s["from"]))
-            p["fill"]["grid"] = "".join(card(s, "(max-width: 760px) 92vw, 66vw" if i % 6 == 0 else "(max-width: 760px) 92vw, (max-width: 1100px) 46vw, 31vw") for i, s in enumerate(ordered))
-            p["fill"]["resultCount"] = f"{len(SAF)} journeys found"
+            ordered = sorted(SAF, key=order_key)
+            p["fill"]["grid"] = "".join(card(s, "(max-width: 760px) 92vw, (max-width: 1200px) 38vw, 440px") for s in ordered)
+            p["fill"]["resultCount"] = f"<b>{len(SAF)}</b> journeys to explore"
+            tiers = {t: sum(1 for x in SAF if x["tier"] == t) for t in ("Budget", "Mid-range", "Luxury")}
+            p["fill"]["safLead"] = (f"{len(SAF)} private itineraries across northern Tanzania, from {tiers['Budget']} budget and {tiers['Mid-range']} mid-range "
+                                    f"journeys to {tiers['Luxury']} luxury safaris by road or fly-in. Every one can be reshaped around your dates, your pace and what draws you to Africa.")
             p["ld"].append(ld({"@context": "https://schema.org", "@type": "ItemList", "name": "Private Tanzania safaris",
                                "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f'{BASE}/safaris/{s["id"]}/', "name": s["title"]} for i, s in enumerate(ordered)]}))
         if name == "destinations":
@@ -468,19 +484,31 @@ def build():
                 "url": f"{BASE}{path}", "image": og_image(s["images"][0]), "provider": {"@id": ORG_ID},
                 "itinerary": {"@type": "ItemList", "numberOfItems": len(s["itinerary"]),
                               "itemListElement": [{"@type": "ListItem", "position": d["day"], "name": f'Day {d["day"]}: {d["title"]}'} for d in s["itinerary"]]},
-                "offers": {"@type": "Offer", "price": s["from"], "priceCurrency": "USD", "url": f"{BASE}{path}",
-                           "description": f'From price per person for a private group of {max(g for g, _ in s["prices"])}'}}
+                }
+        if s["prices"]:
+            trip["offers"] = {"@type": "Offer", "price": s["from"], "priceCurrency": "USD", "url": f"{BASE}{path}",
+                              "description": f'From price per person for a private group of {max(g for g, _ in s["prices"])}'}
+        priced = bool(s["prices"])
+        style = s["tier"] + " · " + ("Fly-in" if s.get("flyin") else "Private")
         page(path, t, nav="safaris", og=s["images"][0], hero=s["images"][0], og_alt=s["title"],
              title=fit_title(f'{s["title"]} · {s["days"]}-Day Private Safari | {BRAND}', f'{s["title"]} · {s["days"]}-Day Safari | Wildara', f'{s["days"]}-Day {s["title"]} | Wildara', f'{s["days"]}-Day {s["title"]}', s["title"]),
-             desc=trim(f'{s["title"]}: a {s["days"]}-day private safari through {s["destinations"]}. From {money(s["from"])} per person, with day-by-day itinerary, lodges and route map.'),
-             body_attrs=f'data-id="{e(s["id"])}"',
+             desc=trim(f'{s["title"]}: a {s["days"]}-day {s["tier"].lower()} {"fly-in" if s.get("flyin") else "private"} safari, '
+                       + (f'from {money(s["from"])} per person.' if priced else 'priced on request.')
+                       + f' Through {s["destinations"]}, with day-by-day itinerary, lodges and route map.'),
+             body_attrs=f'data-id="{e(s["id"])}"' + ("" if priced else " data-quote"),
              ld=[ld_breadcrumb([("Home", "/"), ("Safaris", "/safaris/"), (s["title"], path)]), ld(trip), ld_faq(s["faqs"])],
              fill={"s-title": e(s["title"]), "sCrumb": f'{s["days"]} days', "sHeroBg": img(s["images"][0], "100vw", "", 'fetchpriority="high"'),
-                   "sFacts": "".join(f'<div class="fact"><small>{k}</small><b>{e(v)}</b></div>' for k, v in [("Duration", f'{s["days"]} days'), ("Destinations", s["destinations"]), ("Style", (s["tier"] + " · " if s["tier"] != "Classic" else "") + "Private"), ("From", money(s["from"]) + " pp")]),
+                   "sFacts": "".join(f'<div class="fact"><small>{k}</small><b>{e(v)}</b></div>' for k, v in [("Duration", f'{s["days"]} days'), ("Destinations", s["destinations"]), ("Style", style), ("From", money(s["from"]) + " pp") if priced else ("Price", "On request")]),
                    "overview": f'<span class="eyebrow">Overview</span><p class="tagline" style="margin-top:1.2rem">{e(s["tagline"])}</p>{intro}',
                    "sAcc": acc_table(s),
-                   "sFaq": faq_html(s["faqs"]), "subPrice": money(s["from"]), "bTitle": e(s["title"]),
-                   "bPrice": money(two_price(s)), "bTotal": money(two_price(s) * max(2, min(g for g, _ in s["prices"])))})
+                   "sFaq": faq_html(s["faqs"]), "bTitle": e(s["title"]), "bStyle": e(style),
+                   **({"subPriceWrap": f'From <b id="subPrice">{money(s["from"])}</b> pp', "bPrice": money(two_price(s)),
+                       "bTotal": money(two_price(s) * max(2, min(g for g, _ in s["prices"])))} if priced else
+                      {"subPriceWrap": "Price on <b>request</b>", "priceTitle": "Priced <em>on request.</em>", "bCta": f"Request a quote {ARROW}",
+                       "priceLead": "This premium safari is priced on request. The cost depends on your travel dates, lodge availability"
+                                    + (", domestic flights" if s.get("flyin") else "") + " and the size of your group, so we send a tailored quote, "
+                                    "usually within one working day. A 30% deposit secures your dates; see our <a href=\"terms.html\" style=\"text-decoration:underline\">terms</a>.",
+                       "priceCta": f"Request a quote {ARROW}"})})
         # timeline days are appended after the line element
         tl = SITE + path + "index.html"
         h = open(tl).read().replace('<div class="timeline__line"><span></span></div></div>', '<div class="timeline__line"><span></span></div>' + rewrite(days, "../../") + '</div>', 1)
@@ -562,7 +590,7 @@ def join_and(items):
 def lodge_usage(lid):
     """[(safari, nights here, [meal bases])] for every itinerary that stays at this lodge, shortest first."""
     out = []
-    for s in sorted(SAF, key=lambda s: (s["days"], s["from"])):
+    for s in sorted(SAF, key=order_key):
         rows = [a for a in s["accommodation"] if a.get("lodge") == lid]
         if rows:
             nights = sum(int(a["nights"]) for a in rows if str(a["nights"]).strip().isdigit())

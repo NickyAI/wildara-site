@@ -22,7 +22,7 @@
       return;
     }
     if (!safari) { box.innerHTML = ''; return; }
-    box.innerHTML = '<div class="selected-safari"><img src="' + WA.u('assets/img/') + safari.images[0] + '-s.webp" alt=""><div><small>Enquiring about</small><b>' + esc(safari.title) + '</b><small style="letter-spacing:.1em">' + safari.days + ' days · from ' + WA.money(safari.from) + ' pp</small></div><button type="button" aria-label="Remove selected safari">✕</button></div>';
+    box.innerHTML = '<div class="selected-safari"><img src="' + WA.u('assets/img/') + safari.images[0] + '-s.webp" alt=""><div><small>Enquiring about</small><b>' + esc(safari.title) + '</b><small style="letter-spacing:.1em">' + safari.days + ' days · ' + (safari.from ? 'from ' + WA.money(safari.from) + ' pp' : safari.tier + ' · price on request') + '</small></div><button type="button" aria-label="Remove selected safari">✕</button></div>';
     $('button', box).addEventListener('click', function () { safari = null; renderChosen(); });
   }
   renderChosen();

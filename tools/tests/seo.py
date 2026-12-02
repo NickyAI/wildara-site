@@ -5,7 +5,7 @@ Checks: sitemap.xml well-formed + every <loc> maps to a built page; robots.txt r
 blocks nothing important; every page has title/description/canonical/og tags; lengths; duplicates;
 accidental noindex/localhost/staging URLs; JSON-LD parses and carries required properties per type.
 """
-import glob, json, os, re, sys
+import glob, html, json, os, re, sys
 import xml.etree.ElementTree as ET
 from collections import Counter
 
@@ -43,8 +43,9 @@ for f in pages:
     if f"{PROD}{rel}" not in locs: errors.append(f"{rel}: not in sitemap")
     if robots_meta and "noindex" in robots_meta.group(1): errors.append(f"{rel}: noindex")
     if re.search(r"localhost|127\.0\.0\.1|staging\.", h): errors.append(f"{rel}: dev/staging URL in markup")
-    if not 15 <= len(t.group(1)) <= 75: warns.append(f"{rel}: title length {len(t.group(1))}")
-    if not 70 <= len(d.group(1)) <= 160: warns.append(f"{rel}: description length {len(d.group(1))}")
+    tl, dl = len(html.unescape(t.group(1))), len(html.unescape(d.group(1)))   # measured as displayed (&amp; is one character)
+    if not 15 <= tl <= 75: warns.append(f"{rel}: title length {tl}")
+    if not 70 <= dl <= 160: warns.append(f"{rel}: description length {dl}")
     if h.count("<h1") != 1: errors.append(f"{rel}: {h.count('<h1')} <h1> in HTML")
     titles[t.group(1)] += 1; descs[d.group(1)] += 1
     for block in re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', h, re.S):

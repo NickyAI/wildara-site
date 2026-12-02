@@ -15,7 +15,7 @@ SHOTS = sys.argv[sys.argv.index("--shots") + 1] if "--shots" in sys.argv else No
 WIDTHS = [320, 360, 375, 390, 414, 768, 820, 1024, 1280, 1366, 1440, 1920, 2560]
 PAGES = ["/?nointro", "/safaris/", "/safaris/12-days-majestic-great-migration-safari-at-mara-river-crossing/", "/destinations/",
          "/destinations/serengeti/", "/experiences/", "/experiences/cultural-encounters/", "/journal/",
-         "/journal/how-much-does-a-tanzania-safari-cost/", "/accommodation/", "/accommodation/zanzibar-magic-boutique-hotel/", "/story/", "/contact/", "/plan/", "/terms/", "/privacy/", "/404-check/"]
+         "/journal/how-much-does-a-tanzania-safari-cost/", "/safaris/7-days-arusha-tarangire-central-serengeti-ngorongoro/", "/safaris/6-days-fly-in-fly-out-great-migration-northern-serengeti/", "/accommodation/", "/accommodation/zanzibar-magic-boutique-hotel/", "/story/", "/contact/", "/plan/", "/terms/", "/privacy/", "/404-check/"]
 WIDE = """() => { const vw = document.documentElement.clientWidth; const out = [];
   for (const el of document.querySelectorAll('body *')) {
     const r = el.getBoundingClientRect(); if (r.width === 0 || r.right <= vw + 1) continue;

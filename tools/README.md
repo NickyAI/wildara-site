@@ -9,6 +9,7 @@
 | 1 | `proc.py` | new/changed photos in `../Media`: WebP in 4 sizes (`-s` 640, `-t` 960, `-m` 1280, `-l` ≤2400) | Pillow |
 | 2 | `og.py` | after `proc.py`: 1200×630 JPEG share images in `Site/assets/og/` | Pillow |
 | 3 | `parse.py` → `polish.py` → `routes.py` | itinerary `.docx` changes: data, photos, map routes and FAQs → `safaris.json` + `safaris-data.js`. `routes.py` also gives every lodge its canonical name and page id from `lodges.json`, and stops with an error if an itinerary uses a lodge that isn't listed there | python-docx |
+| 3b | `packages.py` → `routes.py` | premium package `.docx` changes in `New packages/` (road-based and fly-in): merged into `safaris.json` as the Luxury tier, leaving the 29 original itineraries untouched. The documents have no prices, so these show "Price on request" | python-docx |
 | 4 | `build.py` | **any template, content or config change**: writes every page, `sitemap.xml`, `robots.txt`, `.htaccess` | stdlib only |
 
 `build.py` reads `site.json` (production URL, contact details, Search Console token, default share image), `lodges.json` (accommodation pages), `htaccess` (server rules) and the templates in `src/`. Edit those, not the generated files in `Site/` (except `Site/assets/` CSS/JS/data, which are source files).

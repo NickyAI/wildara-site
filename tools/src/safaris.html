@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-[[head:Tanzania Safaris · Wildara Africa Safaris|Twenty-nine private Tanzania safaris, from two-day escapes to twelve-day Great Migration journeys with Zanzibar. Filter by season, theme, destination and length.]]
+[[head:Tanzania Safaris · Wildara Africa Safaris|Private Tanzania safaris from budget to luxury, by road or fly-in: two-day escapes to twelve-day Great Migration journeys. Filter by style, experience, destination and length.]]
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -13,51 +13,88 @@
     <div class="wrap page-hero__inner">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Safaris</span></nav>
       <h1 id="page-h" data-split>Journeys into <em>the wild.</em></h1>
-      <p class="lead" data-reveal style="--d:2">Twenty-nine private itineraries across northern Tanzania. Every one can be reshaped around your dates, your pace and what draws you to Africa.</p>
+      <p class="lead" data-reveal style="--d:2" id="safLead">Private itineraries across northern Tanzania, from budget to luxury, by road or fly-in. Every one can be reshaped around your dates, your pace and what draws you to Africa.</p>
     </div>
   </section>
 
-  <section class="section" style="padding-top:3rem">
-    <div class="wrap">
-      <div class="filters glass glass--light" role="search" aria-label="Filter safaris">
-        <div class="chips" id="themeChips" role="group" aria-label="Theme">
-          <button class="chip" type="button" data-theme="" aria-pressed="true">All</button>
-          <button class="chip" type="button" data-theme="migration" aria-pressed="false">Great Migration</button>
-          <button class="chip" type="button" data-theme="bigfive" aria-pressed="false">Big Five</button>
-          <button class="chip" type="button" data-theme="zanzibar" aria-pressed="false">Bush &amp; Beach</button>
-          <button class="chip" type="button" data-theme="culture" aria-pressed="false">Culture</button>
-        </div>
-        <div class="filters__right">
-          <label class="sr-only" for="fDest">Destination</label>
+  <section class="section saf-browse" id="browse" style="padding-top:3rem">
+    <div class="wrap saf-layout">
+      <button class="saf-toggle btn btn--ghost" type="button" id="fToggle" aria-expanded="false" aria-controls="safFilters">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+        Filters <span class="saf-toggle__n" id="fActive" hidden></span>
+      </button>
+
+      <aside class="saf-filters" id="safFilters" aria-label="Filter safaris">
+        <div class="saf-filters__head"><h2>Refine</h2><button type="button" class="saf-reset" id="fReset" hidden>Clear all</button></div>
+
+        <fieldset class="fgroup" data-key="tier">
+          <legend>Safari style</legend>
+          <label class="fopt"><input type="radio" name="tier" value="" checked><span>All styles</span><em data-n></em></label>
+          <label class="fopt"><input type="radio" name="tier" value="Budget"><span>Budget</span><em data-n></em></label>
+          <label class="fopt"><input type="radio" name="tier" value="Mid-range"><span>Mid-range</span><em data-n></em></label>
+          <label class="fopt"><input type="radio" name="tier" value="Luxury"><span>Luxury</span><em data-n></em></label>
+        </fieldset>
+
+        <fieldset class="fgroup" data-key="theme">
+          <legend>Experience</legend>
+          <label class="fopt"><input type="radio" name="theme" value="" checked><span>Any experience</span><em data-n></em></label>
+          <label class="fopt"><input type="radio" name="theme" value="migration"><span>Great Migration</span><em data-n></em></label>
+          <label class="fopt"><input type="radio" name="theme" value="bigfive"><span>Big Five</span><em data-n></em></label>
+          <label class="fopt"><input type="radio" name="theme" value="zanzibar"><span>Bush &amp; beach</span><em data-n></em></label>
+          <label class="fopt"><input type="radio" name="theme" value="culture"><span>Culture</span><em data-n></em></label>
+        </fieldset>
+
+        <fieldset class="fgroup" data-key="travel">
+          <legend>Getting around</legend>
+          <label class="fopt"><input type="radio" name="travel" value="" checked><span>Any</span><em data-n></em></label>
+          <label class="fopt"><input type="radio" name="travel" value="road"><span>By road</span><em data-n></em></label>
+          <label class="fopt"><input type="radio" name="travel" value="flyin"><span>Fly-in</span><em data-n></em></label>
+        </fieldset>
+
+        <div class="fgroup">
+          <label class="fgroup__label" for="fDest">Destination</label>
           <select id="fDest">
             <option value="">All destinations</option>
-            <option value="serengeti">Serengeti</option>
-            <option value="ngorongoro">Ngorongoro</option>
+            <option value="serengeti">Serengeti (all areas)</option>
+            <option value="mara">Northern Serengeti &amp; Mara River</option>
+            <option value="ndutu">Ndutu &amp; southern plains</option>
+            <option value="ngorongoro">Ngorongoro Crater</option>
             <option value="tarangire">Tarangire</option>
             <option value="manyara">Lake Manyara</option>
             <option value="eyasi">Lake Eyasi</option>
-            <option value="arusha">Arusha NP</option>
-            <option value="zanzibar">Zanzibar</option>
+            <option value="arusha">Arusha National Park</option>
+            <option value="zanzibar">Zanzibar beach stays</option>
           </select>
-          <label class="sr-only" for="fDur">Duration</label>
+        </div>
+        <div class="fgroup">
+          <label class="fgroup__label" for="fDur">Length</label>
           <select id="fDur">
             <option value="">Any length</option>
             <option value="short">2 to 4 days</option>
             <option value="mid">5 to 7 days</option>
             <option value="long">8+ days</option>
           </select>
-          <label class="sr-only" for="fSort">Sort by</label>
-          <select id="fSort">
-            <option value="days">Shortest first</option>
-            <option value="days-desc">Longest first</option>
-            <option value="price">Price: low to high</option>
-            <option value="price-desc">Price: high to low</option>
-          </select>
         </div>
+        <div class="saf-filters__help"><p>Can't find the right fit?</p><a class="link-u" href="plan.html">Design a custom safari [[arrow]]</a></div>
+      </aside>
+
+      <div class="saf-results">
+        <div class="saf-toolbar">
+          <p class="result-count" id="resultCount" aria-live="polite"></p>
+          <div class="saf-sort"><label for="fSort">Sort by</label>
+            <select id="fSort">
+              <option value="days">Shortest first</option>
+              <option value="days-desc">Longest first</option>
+              <option value="tier">Style: Budget to Luxury</option>
+              <option value="tier-desc">Style: Luxury to Budget</option>
+              <option value="price">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+            </select>
+          </div>
+        </div>
+        <h2 class="sr-only">All safari itineraries</h2>
+        <div class="sgrid sgrid--two" id="grid"></div>
       </div>
-      <p class="result-count" id="resultCount" aria-live="polite" style="margin:-1.6rem 0 1.6rem"></p>
-      <h2 class="sr-only">All safari itineraries</h2>
-      <div class="sgrid" id="grid"></div>
     </div>
   </section>
 
@@ -74,8 +111,6 @@
 
 [[footer]]
 [[chrome]]
-<script src="assets/js/safaris-data.js" defer></script>
-<script src="assets/js/main.js" defer></script>
-<script src="assets/js/safaris.js" defer></script>
+[[scripts:safaris-data,main,safaris]]
 </body>
 </html>

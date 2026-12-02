@@ -1,6 +1,7 @@
 # Source assets: kept locally, not in the repository (large originals)
 /Media/
 /Itineraries/
+/New packages/
 /Logos/
 /Brand Guide/
 /*.docx

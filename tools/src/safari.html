@@ -27,7 +27,7 @@
         <a href="#overview">Overview</a><a href="#route">Route map</a><a href="#days">Day by day</a><a href="#gallery">Gallery</a><a href="#lodges">Lodges</a><a href="#prices">Prices</a><a href="#included">Included</a><a href="#faqs">FAQs</a>
       </div>
       <div style="display:flex;align-items:center;gap:1rem">
-        <span class="subnav__price">From <b id="subPrice">$0</b> pp</span>
+        <span class="subnav__price" id="subPriceWrap">From <b id="subPrice">$0</b> pp</span>
         <a class="btn" id="subCta" href="plan.html">Enquire</a>
       </div>
     </div>
@@ -56,8 +56,10 @@
         </div>
 
         <section class="booking glass glass--light" aria-label="Price and enquiry">
-          <span class="eyebrow eyebrow--plain">Private safari</span>
+          <span class="eyebrow eyebrow--plain" id="bStyle">Private safari</span>
           <h3 id="bTitle" style="margin-top:.7rem"></h3>
+          <div class="booking__quote"><b>Price on request</b><p>Premium safaris are quoted for your dates, lodges and group size. Tell us when you would like to travel and we will send a tailored proposal.</p></div>
+          <div class="booking__priced">
           <div class="booking__price"><small>Per person, for <span id="bGroupLbl">2 travellers</span></small><b id="bPrice">$0</b><span>USD, park fees included</span></div>
           <div class="optgroup" style="margin-top:0">
             <label id="bTravLbl">Travellers</label>
@@ -68,6 +70,7 @@
             </div>
           </div>
           <div class="booking__total"><span>Estimated total</span><b id="bTotal">$0</b></div>
+          </div>
           <a class="btn" id="bCta" href="plan.html">Enquire about this safari [[arrow]]</a>
           <a class="btn btn--ghost" href="contact.html" style="margin-top:.6rem">Ask a question</a>
           <p class="booking__note">No payment now. We reply with a tailored proposal, usually within one working day.</p>
@@ -94,8 +97,8 @@
       <div class="block split split--top" id="prices" style="scroll-margin-top:5rem">
         <div>
           <span class="eyebrow" data-reveal>Rates</span>
-          <h2 class="h2" data-split style="margin-top:1rem">Price per <em>person.</em></h2>
-          <p class="lead" style="margin-top:1rem">Quoted in USD for a private safari. The larger your group, the lower the rate per traveller. A 30% deposit secures your dates; see our <a href="terms.html" style="text-decoration:underline">terms</a>.</p>
+          <h2 class="h2" data-split style="margin-top:1rem" id="priceTitle">Price per <em>person.</em></h2>
+          <p class="lead" style="margin-top:1rem" id="priceLead">Quoted in USD for a private safari. The larger your group, the lower the rate per traveller. A 30% deposit secures your dates; see our <a href="terms.html" style="text-decoration:underline">terms</a>.</p>
           <a class="btn" id="priceCta" href="plan.html" style="margin-top:2rem">Check availability [[arrow]]</a>
         </div>
         <table class="table" id="sPrices"><thead><tr><th scope="col">Group size</th><th scope="col">Price per person (USD)</th></tr></thead><tbody></tbody></table>

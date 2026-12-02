@@ -43,13 +43,15 @@ window.WILDARA_CONFIG = {
   function money(n) { return '$' + Number(n).toLocaleString('en-US'); }
 
   var THEME_LABEL = { migration: 'Great Migration', zanzibar: 'Bush & Beach', culture: 'Culture', bigfive: 'Big Five' };
+  /* same markup as card() in tools/build.py */
   function cardHTML(s, sizes) {
-    var tag = s.themes.length ? THEME_LABEL[s.themes[0]] : (s.tier !== 'Classic' ? s.tier : 'Private safari');
+    var price = s.from ? '<small>From</small><b>' + money(s.from) + '</b> <i>pp</i>' : '<small>Tailor-made quote</small><b class="is-quote">Price on request</b>';
     return '<a class="scard" href="' + link('safaris', s.id) + '" data-cursor="Discover" data-id="' + esc(s.id) + '">' +
       img(s.images[0], sizes || '(max-width: 760px) 90vw, 440px', '') +
-      '<div class="scard__top"><span class="pill">' + s.days + ' days</span><span class="pill">' + esc(tag) + '</span></div>' +
+      '<div class="scard__top"><span class="pill">' + s.days + ' days</span><span class="scard__tags">' + (s.flyin ? '<span class="pill">Fly-in</span>' : '') +
+      '<span class="pill pill--tier" data-tier="' + esc(s.tier) + '">' + esc(s.tier) + '</span></span></div>' +
       '<div class="scard__panel glass"><h3>' + esc(s.title) + '</h3><p class="scard__dest">' + esc(s.destinations) + '</p>' +
-      '<div class="scard__foot"><div class="scard__price"><small>From</small><b>' + (s.from ? money(s.from) : 'On request') + '</b> <i>pp</i></div><span class="jcard__go">' + ARROW + '</span></div></div></a>';
+      '<div class="scard__foot"><div class="scard__price">' + price + '</div><span class="jcard__go">' + ARROW + '</span></div></div></a>';
   }
 
   /* ---------- Toast ---------- */

@@ -42,6 +42,14 @@ async def main():
         await pg.click(".page-hero [data-plan]"); await pg.wait_for_url("**/plan/**"); await pg.wait_for_timeout(500)
         check("destination CTA pre-fills interest", "Zanzibar" in (await pg.text_content("#chosenSafari")))
 
+        # premium package: priced on request (no stepper), quote CTA, fly-in route starts in Zanzibar
+        await pg.goto(BASE + "/safaris/6-days-fly-in-fly-out-great-migration-northern-serengeti/"); await pg.wait_for_timeout(600)
+        check("premium shows price on request", await pg.is_visible(".booking__quote") and not await pg.is_visible("#bMinus"))
+        cta = await pg.get_attribute("#bCta", "href")
+        check("premium quote CTA opens planner with the safari", "plan/?safari=6-days-fly-in-fly-out-great-migration-northern-serengeti" in cta, cta)
+        await pg.click("#bCta"); await pg.wait_for_url("**/plan/**"); await pg.wait_for_timeout(500)
+        check("planner shows premium safari on request", "price on request" in (await pg.text_content("#chosenSafari")).lower())
+
         # accommodation: day-by-day "Tonight" cards, lodge table -> stay page -> planner
         await pg.goto(BASE + "/safaris/7-days-amazing-big-five-wildlife/"); await pg.wait_for_timeout(500)
         cards = await pg.eval_on_selector_all(".tday a.tstay", "n => n.map(a => a.textContent)")
@@ -64,8 +72,18 @@ async def main():
         await pg.goto(BASE + "/safaris/?theme=zanzibar"); await pg.wait_for_timeout(600)
         n = await pg.locator("#grid .scard").count()
         check("theme filter from URL", n == 3, f"{n} cards")
-        await pg.click("[data-theme=migration]"); await pg.wait_for_timeout(700)
-        check("chip filter + URL sync", "theme=migration" in pg.url and await pg.locator("#grid .scard").count() == 7)
+        await pg.click("label.fopt:has(input[name=theme][value=migration])"); await pg.wait_for_timeout(700)
+        check("sidebar filter + URL sync", "theme=migration" in pg.url and await pg.locator("#grid .scard").count() == 24)
+        await pg.click("label.fopt:has(input[name=tier][value=Luxury])"); await pg.wait_for_timeout(700)
+        tiers = await pg.eval_on_selector_all("#grid .pill--tier", "n => [...new Set(n.map(x => x.textContent))]")
+        check("style filter: Luxury only", tiers == ["Luxury"] and "tier=Luxury" in pg.url, str(tiers))
+        await pg.goto(BASE + "/safaris/?tier=Budget"); await pg.wait_for_timeout(600)
+        check("style filter from URL", await pg.locator("#grid .scard").count() == 4)
+        await pg.goto(BASE + "/safaris/?sort=tier-desc"); await pg.wait_for_timeout(600)
+        check("sort by style puts Luxury first", (await pg.text_content("#grid .scard .pill--tier")) == "Luxury")
+        await pg.goto(BASE + "/safaris/?travel=flyin"); await pg.wait_for_timeout(600)
+        check("fly-in filter", await pg.locator("#grid .scard").count() == 15)
+        await pg.goto(BASE + "/safaris/?theme=zanzibar"); await pg.wait_for_timeout(600)
         first = await pg.get_attribute("#grid .scard", "href")
         check("card links are clean URLs", first.startswith("../safaris/") or first.startswith("safaris/") or "/safaris/" in first, first)
 

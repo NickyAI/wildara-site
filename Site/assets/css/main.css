@@ -1551,3 +1551,70 @@ a.tstay:hover .tstay__go svg { transform: translateX(4px); }
   .tstay__go { grid-column: 2; margin-top: .3rem; min-height: 28px; }
 }
 @media (prefers-reduced-motion: reduce) { .tstay, a.tstay:hover { transform: none; } }
+
+/* ==========================================================================
+   Safaris listing v2: filters on the left, uniform two-column cards
+   ========================================================================== */
+.saf-layout { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: clamp(1.6rem, 3vw, 3rem); align-items: start; }
+.saf-toggle { display: none; }
+.saf-filters { position: sticky; top: 6.4rem; max-height: calc(100vh - 7.6rem); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 1.5rem 1.4rem 1.6rem; border-radius: var(--radius-lg); background: rgba(248,241,234,.8); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); box-shadow: inset 0 0 0 1px rgba(28,15,7,.08), 0 24px 60px -44px rgba(28,15,7,.45); }
+.saf-filters__head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .4rem; }
+.saf-filters__head h2 { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; line-height: 1.2; }
+.saf-reset { display: inline-flex; align-items: center; min-height: 44px; font-size: max(12px, .7rem); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--amber); text-decoration: underline; text-underline-offset: 4px; }
+.fgroup { border: 0; margin: 0; padding: 1.1rem 0 .9rem; min-width: 0; border-top: 1px solid rgba(28,15,7,.1); }
+.fgroup legend, .fgroup__label { float: left; width: 100%; padding: 0; margin-bottom: .55rem; font-size: max(12px, .68rem); font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.fgroup legend + *, .fgroup__label + * { clear: both; }
+.fopt { display: flex; align-items: center; gap: .75rem; min-height: 42px; padding: .3rem .65rem; margin: 0 -.65rem; border-radius: 12px; cursor: pointer; transition: background .3s; }
+.fopt:hover { background: rgba(103,55,32,.06); }
+.fopt input { appearance: none; -webkit-appearance: none; flex: none; width: 18px; height: 18px; margin: 0; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(28,15,7,.35); transition: box-shadow .3s; cursor: pointer; }
+.fopt input:checked { box-shadow: inset 0 0 0 5px var(--amber); }
+.fopt input:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+.fopt span { flex: 1; font-size: .95rem; color: var(--bark); }
+.fopt em { font-style: normal; font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.fopt:has(input:checked) span { font-weight: 600; color: var(--amber); }
+.fopt:has(input:checked) { background: rgba(103,55,32,.07); }
+.fopt.is-empty { opacity: .45; }
+.saf-filters select, .saf-sort select { appearance: none; -webkit-appearance: none; width: 100%; min-height: 44px; padding: .7rem 2.4rem .7rem 1rem; border: 0; border-radius: 12px; font-size: .95rem; color: var(--bark); cursor: pointer;
+  background: rgba(103,55,32,.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23673720' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 1rem center / 11px; }
+.saf-filters__help { margin-top: .4rem; padding-top: 1.2rem; border-top: 1px solid rgba(28,15,7,.1); }
+.saf-filters__help p { font-size: .9rem; color: var(--muted); margin-bottom: .2rem; }
+.saf-filters__help .link-u { color: var(--amber); }
+.saf-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
+.saf-toolbar .result-count { margin: 0; color: var(--muted); }
+.saf-toolbar .result-count b { font-family: var(--serif); font-weight: 400; font-size: 1.45rem; color: var(--bark); margin-right: .15rem; }
+.saf-sort { display: flex; align-items: center; gap: .8rem; }
+.saf-sort label { font-size: max(12px, .68rem); font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.saf-sort select { width: auto; }
+
+.sgrid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.6rem); }
+.sgrid--two .scard, .sgrid--two .scard:nth-child(6n+1) { grid-column: auto; width: 100%; min-height: 0; aspect-ratio: 4 / 4.4; }
+.scard__panel h3 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.scard__dest { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.scard__tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .4rem; }
+.pill--tier[data-tier="Luxury"] { background: rgba(103,55,32,.88); box-shadow: inset 0 0 0 1px rgba(239,220,203,.35); }
+.pill--tier[data-tier="Budget"] { background: rgba(137,138,34,.82); color: var(--bark); box-shadow: none; }
+.scard__price b.is-quote { font-size: 1.2rem; }
+
+@media (max-width: 1100px) { .saf-layout { grid-template-columns: 250px minmax(0, 1fr); } }
+@media (max-width: 900px) {
+  .saf-layout { grid-template-columns: 1fr; gap: 1rem; }
+  .saf-toggle { display: inline-flex; justify-self: start; gap: .6rem; }
+  .saf-toggle svg { width: 18px; }
+  .saf-toggle__n { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 .4rem; border-radius: 999px; background: var(--amber); color: var(--almond); font-size: .72rem; letter-spacing: 0; }
+  .saf-toggle__n[hidden] { display: none; }
+  .saf-filters { position: static; max-height: none; display: none; }
+  .saf-filters.is-open { display: block; }
+}
+@media (max-width: 640px) {
+  .sgrid--two { grid-template-columns: 1fr; }
+  .sgrid--two .scard, .sgrid--two .scard:nth-child(6n+1) { aspect-ratio: 3 / 3.7; }
+  .saf-sort { width: 100%; }
+  .saf-sort select { flex: 1; }
+}
+
+/* premium packages: priced on request */
+body[data-quote] .booking__priced, body[data-quote] #sPrices { display: none; }
+body:not([data-quote]) .booking__quote { display: none; }
+.booking__quote { margin: 1.2rem 0; padding: 1.2rem 0; border-block: 1px solid rgba(28,15,7,.12); }
+.booking__quote b { display: block; font-family: var(--serif); font-weight: 400; font-size: 2.1rem; line-height: 1.15; color: var(--amber); }
+.booking__quote p { margin-top: .6rem; font-size: .92rem; color: var(--muted); }

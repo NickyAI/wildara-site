@@ -11,7 +11,7 @@ from playwright.async_api import async_playwright
 BASE = (sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8080").rstrip("/")
 SHOTS = sys.argv[2] if len(sys.argv) > 2 else None
 PAGES = ["/?nointro", "/safaris/", "/safaris/7-days-amazing-big-five-wildlife/", "/destinations/", "/destinations/zanzibar/",
-         "/experiences/photography/", "/journal/first-safari-tips-and-etiquette/", "/accommodation/", "/accommodation/zanzibar-magic-boutique-hotel/", "/story/", "/contact/", "/plan/", "/nope/"]
+         "/experiences/photography/", "/journal/first-safari-tips-and-etiquette/", "/safaris/7-days-arusha-tarangire-central-serengeti-ngorongoro/", "/safaris/6-days-fly-in-fly-out-great-migration-northern-serengeti/", "/accommodation/", "/accommodation/zanzibar-magic-boutique-hotel/", "/story/", "/contact/", "/plan/", "/nope/"]
 
 
 async def run(p, name):

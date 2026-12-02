@@ -24,10 +24,10 @@
   if (!$('#sHeroBg img')) $('#sHeroBg').innerHTML = WA.img(s.images[0], '100vw', '', 'fetchpriority="high"');
   $('#sCrumb').textContent = s.days + ' days';
   var h1 = $('#s-title'); h1.textContent = s.title; h1.setAttribute('data-split', ''); WA.splitText(h1);
-  if (!$('#sFacts .fact')) $('#sFacts').innerHTML = [['Duration', s.days + ' days'], ['Destinations', s.destinations], ['Style', (s.tier !== 'Classic' ? s.tier + ' · ' : '') + 'Private'], ['From', money(s.from) + ' pp']]
+  if (!$('#sFacts .fact')) $('#sFacts').innerHTML = [['Duration', s.days + ' days'], ['Destinations', s.destinations], ['Style', s.tier + ' · ' + (s.flyin ? 'Fly-in' : 'Private')], s.from ? ['From', money(s.from) + ' pp'] : ['Price', 'On request']]
     .map(function (f) { return '<div class="fact"><small>' + f[0] + '</small><b>' + esc(f[1]) + '</b></div>'; }).join('');
-  ['#heroCta', '#subCta', '#priceCta'].forEach(function (q) { $(q).href = enquire; });
-  $('#subPrice').textContent = money(s.from);
+  ['#heroCta', '#subCta', '#priceCta', '#bCta'].forEach(function (q) { $(q).href = enquire; });
+  if (s.from && $('#subPrice')) $('#subPrice').textContent = money(s.from);
 
   /* ---------- overview ---------- */
   $('#overview').innerHTML = '<span class="eyebrow" data-reveal>Overview</span><p class="tagline" data-reveal style="margin-top:1.2rem">' + esc(s.tagline) + '</p>' +
@@ -72,12 +72,14 @@
   $('#sInc').innerHTML = s.included.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
   $('#sExc').innerHTML = s.excluded.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
 
-  /* ---------- pricing + booking widget ---------- */
+  /* ---------- pricing + booking widget (premium packages are priced on request: no table, no stepper) ---------- */
+  $('#bTitle').textContent = s.title;
+  if (s.prices.length) pricing();
+  function pricing() {
   var prices = s.prices.slice().sort(function (a, b) { return a[0] - b[0]; });
   var min = prices[0][0], max = prices[prices.length - 1][0], n = Math.min(Math.max(2, min), max);
   function priceFor(k) { var p = prices.filter(function (x) { return x[0] === k; })[0]; return p ? p[1] : null; }
   $('#sPrices tbody').innerHTML = prices.map(function (p) { return '<tr data-n="' + p[0] + '"><td>' + p[0] + (p[0] === 1 ? ' traveller' : ' travellers') + '</td><td>' + money(p[1]) + '</td></tr>'; }).join('') + '<tr><td>' + (max + 1) + '+ travellers</td><td>On request</td></tr>';
-  $('#bTitle').textContent = s.title;
   function update() {
     var lbl = n + (n === 1 ? ' traveller' : ' travellers'), pp = priceFor(n);
     $('#bCount').textContent = lbl; $('#bGroupLbl').textContent = lbl;
@@ -89,6 +91,7 @@
   $('#bMinus').addEventListener('click', function () { if (n > min) { n--; update(); } });
   $('#bPlus').addEventListener('click', function () { if (n < max) { n++; update(); } });
   update();
+  }
 
   /* ---------- FAQs (generated from this itinerary's data in tools/routes.py) ---------- */
   var faqs = s.faqs || [];

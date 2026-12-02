@@ -33,4 +33,4 @@ Pages must be viewed through a web server (the line above, or the live host). Op
 
 ## Pages
 
-Home · Safaris (29 itineraries) · Destinations (9) · Experiences (9) · Accommodation (21 lodges, camps and hotels) · Our Story · Safari Journal (8 guides) · Contact · Plan my safari · Privacy Policy · Terms & Conditions
+Home · Safaris (59 itineraries: 29 classic, 30 premium and fly-in) · Destinations (9) · Experiences (9) · Accommodation (41 lodges, camps and hotels) · Our Story · Safari Journal (8 guides) · Contact · Plan my safari · Privacy Policy · Terms & Conditions

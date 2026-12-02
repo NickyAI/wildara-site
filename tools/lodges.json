@@ -228,5 +228,571 @@
       "Rooms have spacious wooden terraces looking over the beach and the Indian Ocean, with comfortable beds, air conditioning and modern bathrooms. The beachfront restaurant and bar cook with fresh local produce, and there is a swimming pool with sun beds and an outdoor barbecue area."
     ],
     "features": ["On the beach near Matemwe village", "Wooden terraces with ocean views", "Beachfront restaurant and bar", "Swimming pool with sun beds", "Outdoor barbecue area"]
+  },
+  {
+    "id": "gran-melia-arusha",
+    "name": "Gran Meliá Arusha",
+    "match": "gran meli",
+    "type": "Hotel",
+    "area": "Arusha, among coffee and tea plantations",
+    "region": "arusha",
+    "dests": [
+      "arusha"
+    ],
+    "category": "Premium",
+    "hero": "giraffes-tall",
+    "images": [
+      "sundowner-couple",
+      "binocular-girls"
+    ],
+    "summary": "A sophisticated retreat among coffee and tea plantations, with views towards Mount Meru.",
+    "body": [
+      "Gran Meliá Arusha is a sophisticated retreat set among coffee and tea plantations on the edge of Arusha, with beautiful views towards Mount Meru. It is the hotel our premium safaris use to begin or end the journey in comfort.",
+      "Rooms are spacious and contemporary, dining is refined, and there are wellness facilities to unwind in before or after the parks, all with attentive service."
+    ],
+    "features": [
+      "Set among coffee and tea plantations",
+      "Views towards Mount Meru",
+      "Spacious contemporary rooms",
+      "Refined dining",
+      "Wellness facilities"
+    ]
+  },
+  {
+    "id": "mount-meru-hotel",
+    "name": "Mount Meru Hotel",
+    "match": "mount meru hotel",
+    "type": "Hotel",
+    "area": "Arusha",
+    "region": "arusha",
+    "dests": [
+      "arusha"
+    ],
+    "category": "Premium",
+    "hero": "elephant-vehicle",
+    "images": [
+      "giraffe-pair",
+      "zebras-mist"
+    ],
+    "summary": "An upscale, peaceful hotel in landscaped grounds, with views towards Mount Meru and a pool.",
+    "body": [
+      "Mount Meru Hotel offers an upscale, peaceful stay in Arusha, set within landscaped gardens with views towards Mount Meru and close to the city's safari gateway atmosphere.",
+      "It blends classic hospitality with spacious, comfortable rooms, gardens, a pool, refined dining and leisure facilities, making it a comfortable premium base before setting out for the parks."
+    ],
+    "features": [
+      "Landscaped gardens with views towards Mount Meru",
+      "Spacious rooms",
+      "Swimming pool",
+      "Refined dining",
+      "Leisure facilities"
+    ]
+  },
+  {
+    "id": "arusha-coffee-lodge",
+    "name": "Arusha Coffee Lodge",
+    "match": "arusha coffee",
+    "type": "Lodge",
+    "area": "A historic coffee plantation, Arusha",
+    "region": "arusha",
+    "dests": [
+      "arusha"
+    ],
+    "category": "Premium",
+    "hero": "sundowner-couple",
+    "images": [
+      "binocular-girls",
+      "giraffes-tall"
+    ],
+    "summary": "Plantation-inspired rooms within a historic coffee plantation, with gardens and a spa.",
+    "body": [
+      "Arusha Coffee Lodge is a charming premium retreat set within a historic coffee plantation, with lush coffee trees and gardens around plantation-inspired rooms.",
+      "Dining, spa relaxation and gracious hospitality make it a memorable beginning or ending to a safari."
+    ],
+    "features": [
+      "Within a historic coffee plantation",
+      "Plantation-inspired rooms",
+      "Gardens and coffee trees",
+      "Spa",
+      "Restaurant"
+    ]
+  },
+  {
+    "id": "the-retreat-at-ngorongoro",
+    "name": "The Retreat at Ngorongoro",
+    "match": "retreat at ngorongoro",
+    "type": "Lodge",
+    "area": "Karatu, in the Ngorongoro Highlands",
+    "region": "karatu",
+    "dests": [
+      "ngorongoro",
+      "manyara"
+    ],
+    "category": "Premium",
+    "hero": "sunset-tree",
+    "images": [
+      "elephants-pair",
+      "zebra-herd"
+    ],
+    "summary": "A tranquil highland hideaway in the green countryside of Karatu, between the parks.",
+    "body": [
+      "The Retreat at Ngorongoro is an intimate, tranquil hideaway in the green highland countryside around Karatu. It is the lodge our premium safaris use most often between Tarangire, the Serengeti and the Crater.",
+      "Spacious, thoughtfully designed accommodation, relaxing spaces and warm, attentive service give it a restorative, relaxed luxury atmosphere between days on safari."
+    ],
+    "features": [
+      "Green highland setting near Karatu",
+      "Spacious, thoughtfully designed rooms",
+      "Relaxing lounge spaces",
+      "Convenient for the Crater and Lake Manyara"
+    ]
+  },
+  {
+    "id": "ngorongoro-turaco-lodge",
+    "name": "Ngorongoro Turaco Lodge",
+    "match": "turaco",
+    "type": "Lodge",
+    "area": "Karatu highlands",
+    "region": "karatu",
+    "dests": [
+      "ngorongoro",
+      "manyara"
+    ],
+    "category": "Premium",
+    "hero": "giraffe-pair",
+    "images": [
+      "buffalo-birds",
+      "child-binoculars"
+    ],
+    "summary": "Stylish rooms and lush gardens in the Karatu highlands, within reach of the Crater and Manyara.",
+    "body": [
+      "Ngorongoro Turaco Lodge is a refined, tranquil base in the Karatu highlands, within reach of the Ngorongoro Crater and Lake Manyara.",
+      "Stylish, comfortable rooms sit among lush gardens, with inviting shared spaces and attentive service. Its calm atmosphere is well suited to unwinding between wildlife excursions."
+    ],
+    "features": [
+      "Stylish rooms",
+      "Lush gardens",
+      "Inviting shared spaces",
+      "Within reach of the Crater and Lake Manyara"
+    ]
+  },
+  {
+    "id": "the-manor-at-ngorongoro",
+    "name": "The Manor at Ngorongoro",
+    "match": "manor at ngorongoro",
+    "type": "Country lodge",
+    "area": "A coffee estate in the Ngorongoro Highlands",
+    "region": "karatu",
+    "dests": [
+      "ngorongoro",
+      "manyara"
+    ],
+    "category": "Premium",
+    "hero": "silhouette-vehicle",
+    "images": [
+      "sundowner-couple",
+      "zebras-mist"
+    ],
+    "summary": "An elegant country-estate retreat by Elewana, set within a coffee estate in the highlands.",
+    "body": [
+      "The Manor at Ngorongoro, by Elewana, is an elegant country-estate retreat set within a coffee estate in the Ngorongoro Highlands.",
+      "Colonial-inspired architecture, sophisticated cottages and landscaped grounds are matched by exceptional dining and personalised service, for a romantic and exclusive stay."
+    ],
+    "features": [
+      "Within a highland coffee estate",
+      "Colonial-inspired architecture",
+      "Private cottages",
+      "Landscaped grounds",
+      "Personalised service"
+    ]
+  },
+  {
+    "id": "ngorongoro-lions-paw",
+    "name": "Ngorongoro Lion's Paw",
+    "match": "lion.?s paw",
+    "type": "Tented camp",
+    "area": "Forested Ngorongoro Crater highlands",
+    "region": "ngorongoro",
+    "dests": [
+      "ngorongoro"
+    ],
+    "category": "Premium",
+    "hero": "zebras-mist",
+    "images": [
+      "lions-resting",
+      "buffalo-serengeti"
+    ],
+    "summary": "Elegant tented suites in the forested crater highlands, close to the Crater for an early descent.",
+    "body": [
+      "Ngorongoro Lion's Paw is tucked into the forested highlands close to the Ngorongoro Crater, a private and atmospheric base for an early descent into the Crater.",
+      "Accommodation is in elegant, comfortable tented suites, with warm camp hospitality and peaceful surroundings that bring you close to the highland landscape."
+    ],
+    "features": [
+      "Tented suites",
+      "Forested highland setting",
+      "Close to the Crater for an early descent",
+      "Warm camp hospitality"
+    ]
+  },
+  {
+    "id": "ngorongoro-serena-safari-lodge",
+    "name": "Ngorongoro Serena Safari Lodge",
+    "match": "ngorongoro serena",
+    "type": "Lodge",
+    "area": "Ngorongoro Crater rim",
+    "region": "ngorongoro",
+    "dests": [
+      "ngorongoro"
+    ],
+    "category": "Premium",
+    "hero": "buffalo-serengeti",
+    "images": [
+      "zebras-mist",
+      "lions-resting"
+    ],
+    "summary": "Stone-built suites on the crater rim, with panoramic views down into the Crater.",
+    "body": [
+      "Ngorongoro Serena Safari Lodge is dramatically positioned along the rim of the Ngorongoro Crater, with panoramic views over the caldera.",
+      "Its stone-built suites have an understated elegance and a strong connection to the surrounding highland scenery."
+    ],
+    "features": [
+      "On the crater rim",
+      "Panoramic crater views",
+      "Stone-built suites"
+    ]
+  },
+  {
+    "id": "melia-ngorongoro-lodge",
+    "name": "Meliá Ngorongoro Lodge",
+    "match": "meli.? ngorongoro",
+    "type": "Lodge",
+    "area": "Ngorongoro Highlands",
+    "region": "ngorongoro",
+    "dests": [
+      "ngorongoro"
+    ],
+    "category": "Premium",
+    "hero": "child-binoculars",
+    "images": [
+      "zebras-mist",
+      "buffalo-birds"
+    ],
+    "summary": "An elegant highland lodge blending contemporary design with African-inspired style.",
+    "body": [
+      "Meliá Ngorongoro Lodge is an elegant highland escape in the Ngorongoro Highlands, blending contemporary sophistication with African-inspired design.",
+      "Beautifully appointed rooms, curated relaxation spaces, exceptional dining and personalised hospitality complement the dramatic scenery of the Ngorongoro region."
+    ],
+    "features": [
+      "Beautifully appointed rooms",
+      "Relaxation spaces",
+      "Fine dining",
+      "Personalised hospitality"
+    ]
+  },
+  {
+    "id": "lake-manyara-serena-safari-lodge",
+    "name": "Lake Manyara Serena Safari Lodge",
+    "match": "manyara serena",
+    "type": "Lodge",
+    "area": "Great Rift Valley escarpment above Lake Manyara",
+    "region": "manyara",
+    "dests": [
+      "manyara",
+      "tarangire"
+    ],
+    "category": "Premium",
+    "hero": "elephants-pair",
+    "images": [
+      "giraffe-pair",
+      "zebra-herd"
+    ],
+    "summary": "Perched on the Rift Valley escarpment, with panoramic views over Lake Manyara and a pool.",
+    "body": [
+      "Lake Manyara Serena Safari Lodge is perched on the Great Rift Valley escarpment, overlooking Lake Manyara and the wilderness below.",
+      "African-inspired architecture, beautifully appointed rooms, panoramic escarpment views, a swimming pool, dining and gracious service make it a serene safari retreat."
+    ],
+    "features": [
+      "On the Rift Valley escarpment",
+      "Panoramic views over Lake Manyara",
+      "Swimming pool",
+      "African-inspired architecture"
+    ]
+  },
+  {
+    "id": "kubukubu-tented-lodge",
+    "name": "Kubukubu Tented Lodge",
+    "match": "kubukubu",
+    "type": "Tented lodge",
+    "area": "Central Serengeti",
+    "region": "serengeti",
+    "dests": [
+      "serengeti"
+    ],
+    "category": "Premium",
+    "hero": "lone-acacia-herd",
+    "images": [
+      "cheetah-mound",
+      "lioness-grass"
+    ],
+    "summary": "Spacious tented suites with broad views across the Serengeti, combining wilderness and comfort.",
+    "body": [
+      "Kubukubu Tented Lodge combines the spirit of wilderness living with sophisticated comfort in the central Serengeti, with broad views across the landscape.",
+      "Spacious tented suites have elegant furnishings and thoughtful amenities, and there is a welcoming lounge and dining area. Warm service and a serene setting create an immersive safari stay."
+    ],
+    "features": [
+      "Spacious tented suites",
+      "Broad views across the Serengeti",
+      "Lounge and dining area",
+      "Thoughtful amenities"
+    ]
+  },
+  {
+    "id": "nyota-luxury-camp",
+    "name": "Nyota Luxury Camp",
+    "match": "nyota",
+    "type": "Tented camp",
+    "area": "Central Serengeti",
+    "region": "serengeti",
+    "dests": [
+      "serengeti"
+    ],
+    "category": "Premium",
+    "hero": "lions-resting",
+    "images": [
+      "lone-tree",
+      "cheetahs-resting"
+    ],
+    "summary": "An intimate camp of elegantly furnished tents, close to nature without compromising comfort.",
+    "body": [
+      "Nyota Luxury Camp offers an intimate safari atmosphere in the central Serengeti, designed to bring you close to nature without compromising comfort.",
+      "Tents are elegantly furnished with private comforts, and personalised camp service, dining and a peaceful setting create a refined wilderness retreat."
+    ],
+    "features": [
+      "Elegantly furnished tents",
+      "Intimate camp atmosphere",
+      "Personalised camp service",
+      "Central Serengeti location"
+    ]
+  },
+  {
+    "id": "serengeti-serena-safari-lodge",
+    "name": "Serengeti Serena Safari Lodge",
+    "match": "serengeti serena",
+    "type": "Lodge",
+    "area": "Central Serengeti",
+    "region": "serengeti",
+    "dests": [
+      "serengeti"
+    ],
+    "category": "Premium",
+    "hero": "cheetah-mound",
+    "images": [
+      "lion-lioness",
+      "lone-acacia-herd"
+    ],
+    "summary": "A hillside lodge overlooking the plains, with African-inspired architecture and a pool.",
+    "body": [
+      "Serengeti Serena Safari Lodge sits on a scenic hillside in the central Serengeti, with a sweeping outlook over the plains.",
+      "Traditional African-inspired architecture, comfortable rooms, a swimming pool and fine dining make it a relaxed base between game drives."
+    ],
+    "features": [
+      "Hillside setting overlooking the plains",
+      "African-inspired architecture",
+      "Swimming pool",
+      "Fine dining"
+    ]
+  },
+  {
+    "id": "melia-serengeti-lodge",
+    "name": "Meliá Serengeti Lodge",
+    "match": "meli.? serengeti",
+    "type": "Lodge",
+    "area": "Serengeti",
+    "region": "serengeti",
+    "dests": [
+      "serengeti"
+    ],
+    "category": "Premium",
+    "hero": "lion-lioness",
+    "images": [
+      "lone-tree",
+      "zebras-pair"
+    ],
+    "summary": "Contemporary elegance in the heart of the Serengeti, with stylish interiors and elevated dining.",
+    "body": [
+      "Meliá Serengeti Lodge brings contemporary elegance to the heart of the Serengeti ecosystem.",
+      "Sophisticated accommodation, stylish interiors, elevated dining, relaxation spaces and attentive service pair premium comfort with the dramatic beauty of the savannah."
+    ],
+    "features": [
+      "Sophisticated rooms",
+      "Stylish interiors",
+      "Elevated dining",
+      "Relaxation spaces"
+    ]
+  },
+  {
+    "id": "mara-mara-tented-lodge",
+    "name": "Mara Mara Tented Lodge",
+    "match": "mara mara",
+    "type": "Tented lodge",
+    "area": "Northern Serengeti",
+    "region": "serengeti",
+    "dests": [
+      "mara"
+    ],
+    "category": "Premium",
+    "hero": "migration-crossing",
+    "images": [
+      "wildebeest-grass",
+      "elephant-mara"
+    ],
+    "summary": "A refined tented lodge in the northern Serengeti, close to the migration landscapes.",
+    "body": [
+      "Mara Mara Tented Lodge is set in the wildlife-rich northern Serengeti, close to the region's seasonal migration landscapes.",
+      "Elegant, spacious tented accommodation, modern comforts and warm service create an immersive wilderness base for migration viewing."
+    ],
+    "features": [
+      "Elegant tented accommodation",
+      "Modern comforts",
+      "Close to the seasonal migration areas",
+      "Northern Serengeti location"
+    ]
+  },
+  {
+    "id": "baobab-mara-luxury-camp",
+    "name": "Baobab Mara Luxury Camp",
+    "match": "baobab mara",
+    "type": "Tented camp",
+    "area": "Northern Serengeti",
+    "region": "serengeti",
+    "dests": [
+      "mara"
+    ],
+    "category": "Premium",
+    "hero": "migration-watchers",
+    "images": [
+      "migration-crossing",
+      "wildebeest-walk"
+    ],
+    "summary": "An intimate luxury tented camp in the northern Serengeti, a base for the migration.",
+    "body": [
+      "Baobab Mara Luxury Camp is a refined wilderness retreat in the northern Serengeti and an excellent base for exploring the migration landscapes.",
+      "It blends authentic safari character with intimate, elegant tented accommodation, thoughtfully designed interiors and attentive hospitality in an immersive natural setting."
+    ],
+    "features": [
+      "Intimate luxury tents",
+      "Thoughtfully designed interiors",
+      "Base for the northern migration",
+      "Attentive hospitality"
+    ]
+  },
+  {
+    "id": "kirawira-serena-camp",
+    "name": "Kirawira Serena Camp",
+    "match": "kirawira",
+    "type": "Tented camp",
+    "area": "Western Serengeti",
+    "region": "serengeti",
+    "dests": [
+      "serengeti"
+    ],
+    "category": "Premium",
+    "hero": "elephant-mara",
+    "images": [
+      "wildebeest-walk",
+      "lioness-grass"
+    ],
+    "summary": "Classic safari elegance in the western Serengeti, with spacious tented suites and elevated views.",
+    "body": [
+      "Kirawira Serena Camp offers classic safari elegance in the western Serengeti, with an atmosphere of secluded adventure.",
+      "Spacious tented suites, elevated views and generous hospitality make it a memorable stop on the migration route through the west."
+    ],
+    "features": [
+      "Spacious tented suites",
+      "Elevated views",
+      "Western Serengeti location",
+      "Secluded atmosphere"
+    ]
+  },
+  {
+    "id": "lake-masek-tented-lodge",
+    "name": "Lake Masek Tented Lodge",
+    "match": "masek",
+    "type": "Tented lodge",
+    "area": "Ndutu, southern Serengeti",
+    "region": "serengeti",
+    "dests": [
+      "ndutu"
+    ],
+    "category": "Premium",
+    "hero": "wildebeest-grass",
+    "images": [
+      "cheetahs-resting",
+      "ostrich-tree"
+    ],
+    "summary": "An intimate tented lodge among Ndutu's seasonal lakes, well placed for the calving season.",
+    "body": [
+      "Lake Masek Tented Lodge is in the wildlife-rich Ndutu region, surrounded by seasonal lakes and open plains, and well placed for the calving season and the predator activity that comes with it.",
+      "It is an intimate camp of spacious, comfortable tents with private comforts and views over the Ndutu landscape, with a peaceful camp atmosphere."
+    ],
+    "features": [
+      "Spacious tents with private comforts",
+      "Views over the Ndutu landscape",
+      "Seasonal lakes and open plains",
+      "Well placed for the calving season"
+    ]
+  },
+  {
+    "id": "lake-ndutu-safari-lodge",
+    "name": "Lake Ndutu Safari Lodge",
+    "match": "lake ndutu",
+    "type": "Lodge",
+    "area": "Ndutu, southern Serengeti",
+    "region": "serengeti",
+    "dests": [
+      "ndutu"
+    ],
+    "category": "Premium",
+    "hero": "wildebeest-walk",
+    "images": [
+      "ostrich-tree",
+      "cheetahs-resting"
+    ],
+    "summary": "A relaxed lodge among grasslands, acacia woodland and seasonal lakes in the southern Serengeti.",
+    "body": [
+      "Lake Ndutu Safari Lodge is surrounded by grasslands, acacia woodland and seasonal lakes that attract wildlife across the southern ecosystem.",
+      "Welcoming accommodation, a relaxed atmosphere and easy access to the wildlife areas make it a comfortable safari base."
+    ],
+    "features": [
+      "Grassland and acacia woodland setting",
+      "Seasonal lakes nearby",
+      "Relaxed atmosphere",
+      "Easy access to the southern plains"
+    ]
+  },
+  {
+    "id": "southern-woodland-camp",
+    "name": "Southern Woodland Camp",
+    "match": "southern woodland",
+    "type": "Camp",
+    "area": "Southern Serengeti",
+    "region": "serengeti",
+    "dests": [
+      "ndutu"
+    ],
+    "category": "Premium",
+    "hero": "ostrich-tree",
+    "images": [
+      "wildebeest-grass",
+      "lone-tree"
+    ],
+    "summary": "An intimate camp among the woodland and open country of the southern Serengeti.",
+    "body": [
+      "Southern Woodland Camp is an intimate retreat in the southern Serengeti, where woodland and open country create a peaceful setting.",
+      "Comfortable safari accommodation, attentive hospitality and an authentic camp atmosphere offer a close connection to nature."
+    ],
+    "features": [
+      "Woodland and open-country setting",
+      "Authentic camp atmosphere",
+      "Attentive hospitality"
+    ]
   }
 ]

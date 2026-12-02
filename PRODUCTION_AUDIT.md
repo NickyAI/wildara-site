@@ -16,16 +16,16 @@ Companion documents: `DEPLOYMENT.md`, `SEO_AUDIT.md`, `RESPONSIVE_QA.md`.
 | State | Local, per-page vanilla JS; URL query string for listing filters. |
 | Deployment | Static files on Hostinger (LiteSpeed + `.htaccess`). |
 
-## Route map (88 routes, all verified by direct load + refresh; accommodation added 30 Nov 2026)
+## Route map (138 routes, all verified by direct load + refresh; accommodation added 30 Nov 2026, premium packages 2 Dec 2026)
 
 | Route | Source | Type | Indexable | Status |
 |---|---|---|---|---|
 | `/` | `tools/src/index.html` | static | yes | ✅ 200 |
 | `/safaris/` | `src/safaris.html` | static listing (+ `?theme`, `?dest`, `?dur`, `?sort` client filters) | yes | ✅ 200 |
-| `/safaris/<slug>/` ×29 | `src/safari.html` + `safaris.json` | generated | yes | ✅ 200 |
+| `/safaris/<slug>/` ×59 (29 original + 30 premium/fly-in) | `src/safari.html` + `safaris.json` | generated | yes | ✅ 200 |
 | `/destinations/`, `/destinations/<id>/` ×9 | `src/destinations.html`, `src/destination.html` | static / generated | yes | ✅ 200 |
 | `/experiences/`, `/experiences/<id>/` ×9 | `src/experiences.html`, `src/experience.html` | static / generated | yes | ✅ 200 |
-| `/accommodation/`, `/accommodation/<id>/` ×21 | `src/accommodation.html`, `src/lodge.html` + `tools/lodges.json` | static / generated | yes | ✅ 200 |
+| `/accommodation/`, `/accommodation/<id>/` ×41 | `src/accommodation.html`, `src/lodge.html` + `tools/lodges.json` | static / generated | yes | ✅ 200 |
 | `/journal/`, `/journal/<id>/` ×8 | `src/journal.html`, `src/article.html` | static / generated | yes | ✅ 200 |
 | `/story/` `/contact/` `/plan/` `/privacy/` `/terms/` | `src/*.html` | static | yes | ✅ 200 |
 | `/404.html` | `src/404.html` | served for unknown URLs | no (`noindex`) | ✅ 404 status |
@@ -79,9 +79,9 @@ There are no runtime environment variables (static site). Configuration lives in
 
 | Command | Result |
 |---|---|
-| `python3 tools/build.py` | 87 indexable pages + 404, sitemap, robots, .htaccess, no warnings |
-| `python3 tools/tests/smoke.py` | 88 URLs × desktop + mobile, **0 failures** |
-| `python3 tools/tests/mobile.py` | 88 URLs × 320/360/390/430 px: overflow, 44 px tap targets, 12 px text, 16 px fields, **0 findings** |
+| `python3 tools/build.py` | 137 indexable pages + 404, sitemap, robots, .htaccess, no warnings |
+| `python3 tools/tests/smoke.py` | 138 URLs × desktop + mobile, **0 failures** |
+| `python3 tools/tests/mobile.py` | 138 URLs × 320/360/390/430 px: overflow, 44 px tap targets, 12 px text, 16 px fields, **0 findings** |
 | `python3 tools/tests/links.py` | 262 internal URLs, **0 broken, 0 orphans** |
 | `python3 tools/tests/seo.py` | **0 errors, 0 warnings** |
 | `python3 tools/tests/a11y.py` | **0 axe violations** |
@@ -94,6 +94,7 @@ Lighthouse/PageSpeed was not run (no Node.js on this machine); run PageSpeed Ins
 
 ## Unresolved (needs you or the live site)
 
+0. **The 30 premium packages have no prices** in their documents, so they show "Price on request" and have no price table, traveller stepper or Offer markup. Add price tables to the documents (same format as the originals) and re-run `packages.py`, `routes.py`, `build.py` to switch them to priced.
 1. **Forms do not deliver anywhere** until `formEndpoint` is set (and contact details added). External choice of service. **P1 for the business**, not a code defect.
 2. **Not deployed**: live URL checks (SSL, redirects, headers on LiteSpeed) must be repeated after upload (checklist in `DEPLOYMENT.md`).
 3. **Search Console**: no verification token yet; account data not verified.
