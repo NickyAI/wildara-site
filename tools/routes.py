@@ -34,6 +34,61 @@ GALLERY = {
 }
 FILL = ["binocular-girls", "elephant-vehicle", "sunset-acacia", "silhouette-vehicle", "zebra-herd", "boy-vehicle"]
 
+# photos added with tools/photos.py, grouped by the places and themes they are tagged with in tools/photos.json
+TOOLS = os.path.dirname(os.path.abspath(__file__))
+NEW_PHOTOS = {k: v for k, v in json.load(open(os.path.join(TOOLS, "photos.json"))).items() if not k.startswith("_")}
+IMG_META = json.load(open(os.path.join(SITE, "assets/data/img-meta.json")))
+BY_TAG = {}
+for v in NEW_PHOTOS.values():
+    for t in v["tags"]:
+        BY_TAG.setdefault(t, []).append(v["name"])
+POOL = {k: BY_TAG.get(k, []) + GALLERY.get(k, []) for k in set(GALLERY) | set(BY_TAG)}
+THEME_POOL = {
+    "migration": BY_TAG.get("migration", []) + ["migration-crossing", "wildebeest-walk", "migration-watchers", "wildebeest-grass"],
+    "bigfive": BY_TAG.get("bigfive", []) + ["lion-lioness", "buffalo-serengeti", "elephant-mara"],
+    "zanzibar": GALLERY["zanzibar"],
+    "culture": BY_TAG.get("culture", []) + ["sunset-tree", "silhouette-vehicle"],
+}
+used_hero, used_any = {}, {}
+
+
+NO_HERO = {v["name"] for v in NEW_PHOTOS.values() if v.get("hero") is False}
+
+
+def landscape(n):
+    """Hero-worthy: landscape orientation and not marked gallery-only."""
+    w, h = IMG_META[n]
+    return w > h and n not in NO_HERO
+
+
+def pick_photos(s):
+    """Hero + 3 card photos and an 8-photo gallery, from the safari's themes and route stops. The least-used
+    photo wins each slot, so heroes stay varied across all itineraries; heroes are always landscape."""
+    stops = [k for k in dict.fromkeys(r["k"] for r in s["route"]) if k not in ("arusha", "karatu")]
+    if s.get("flyin"):
+        stops = [k for k in stops if k != "zanzibar"]           # fly-ins only depart from Zanzibar
+    groups = [THEME_POOL[t] for t in s["themes"] if t in THEME_POOL] + [POOL[k] for k in stops if POOL.get(k)]
+    groups = [g for g in groups if g] or [FILL]
+    cands = [n for g in groups[:2] for n in g if landscape(n)] or [n for g in groups for n in g if landscape(n)] or FILL
+    hero = min(cands, key=lambda n: (used_hero.get(n, 0), used_any.get(n, 0), cands.index(n)))
+    used_hero[hero] = used_hero.get(hero, 0) + 1
+    chosen = [hero]
+    order = []
+    for i in range(max(len(g) for g in groups)):          # round-robin across the safari's places and themes
+        for g in groups:
+            if i < len(g) and g[i] not in order:
+                order.append(g[i])
+    order += [n for n in FILL if n not in order]
+    while len(chosen) < 8:
+        rest = [n for n in order if n not in chosen]
+        if not rest:
+            break
+        n = min(rest, key=lambda x: (used_any.get(x, 0), rest.index(x)))
+        chosen.append(n)
+    for n in chosen:
+        used_any[n] = used_any.get(n, 0) + 1
+    return chosen[:4], chosen[:8]
+
 
 def stops_in(title):
     t = title.lower()
@@ -145,17 +200,7 @@ for s in D:
                 route.append({"k": k, "days": [d["day"]]})
     s["route"] = route
 
-    seen = list(s["images"])
-    for stop in route:
-        for im in GALLERY.get(stop["k"], []):
-            if im not in seen:
-                seen.append(im)
-    for im in FILL:
-        if len(seen) >= 8:
-            break
-        if im not in seen:
-            seen.append(im)
-    s["gallery"] = seen[:8]
+    s["images"], s["gallery"] = pick_photos(s)
     s["faqs"] = safari_faqs(s)
 
 json.dump(D, open(P, "w"), ensure_ascii=False, separators=(",", ":"))

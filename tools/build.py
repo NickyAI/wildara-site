@@ -424,9 +424,12 @@ built = []   # (path, lastmod or None)
 def page(path, source, **p):
     p.setdefault("root", "../" * path.strip("/").count("/") + ("../" if path.strip("/") else ""))
     p["path"] = path
-    write(path, expand(source, p))
+    htm = expand(source, p)
+    write(path, htm)
     if not p.get("noindex"):
-        built.append((path, p.get("lastmod")))
+        # photos on the page (pre-rendered, plus any the page draws with JS, e.g. galleries) for the image sitemap
+        imgs = list(dict.fromkeys(re.findall(r"assets/img/([a-z0-9-]+)-[stml]\.webp", htm) + p.get("sitemap_images", [])))
+        built.append((path, p.get("lastmod"), [n for n in imgs if n in META]))
 
 
 def build():
@@ -490,7 +493,7 @@ def build():
                               "description": f'From price per person for a private group of {max(g for g, _ in s["prices"])}'}
         priced = bool(s["prices"])
         style = s["tier"] + " · " + ("Fly-in" if s.get("flyin") else "Private")
-        page(path, t, nav="safaris", og=s["images"][0], hero=s["images"][0], og_alt=s["title"],
+        page(path, t, nav="safaris", og=s["images"][0], hero=s["images"][0], og_alt=s["title"], sitemap_images=s["gallery"],
              title=fit_title(f'{s["title"]} · {s["days"]}-Day Private Safari | {BRAND}', f'{s["title"]} · {s["days"]}-Day Safari | Wildara', f'{s["days"]}-Day {s["title"]} | Wildara', f'{s["days"]}-Day {s["title"]}', s["title"]),
              desc=trim(f'{s["title"]}: a {s["days"]}-day {s["tier"].lower()} {"fly-in" if s.get("flyin") else "private"} safari, '
                        + (f'from {money(s["from"])} per person.' if priced else 'priced on request.')
@@ -520,7 +523,7 @@ def build():
         path = f'/destinations/{d["id"]}/'
         place = {"@context": "https://schema.org", "@type": "TouristDestination", "name": d["name"], "description": d["excerpt"],
                  "url": f"{BASE}{path}", "image": og_image(d["hero"]), "containedInPlace": {"@type": "Country", "name": "Tanzania"}}
-        page(path, t, nav="destinations", og=d["hero"], hero=d["hero"], og_alt=d["name"],
+        page(path, t, nav="destinations", og=d["hero"], hero=d["hero"], og_alt=d["name"], sitemap_images=d["images"],
              title=fit_title(f'{d["name"]} Safari Guide | {BRAND}', f'{d["name"]} Safari Guide | Wildara', f'{d["name"]} | Wildara'), desc=trim(f'{d["tagline"]} {d["excerpt"]}'),
              body_attrs=f'data-id="{d["id"]}"',
              ld=[ld_breadcrumb([("Home", "/"), ("Destinations", "/destinations/"), (d["name"], path)]), ld(place), ld_faq(d["faqs"])],
@@ -532,7 +535,7 @@ def build():
     t = src("experience")
     for x in EXP:
         path = f'/experiences/{x["id"]}/'
-        page(path, t, nav="experiences", og=x["hero"], hero=x["hero"], og_alt=x["title"],
+        page(path, t, nav="experiences", og=x["hero"], hero=x["hero"], og_alt=x["title"], sitemap_images=x["images"],
              title=fit_title(f'{x["title"]} in Tanzania | {BRAND}', f'{x["title"]} in Tanzania | Wildara', f'{x["title"]} | Wildara'), desc=trim(f'{x["tagline"]} {x["excerpt"]}'),
              body_attrs=f'data-id="{x["id"]}"',
              ld=[ld_breadcrumb([("Home", "/"), ("Experiences", "/experiences/"), (x["title"], path)]), ld_faq(x["faqs"])],
@@ -807,8 +810,13 @@ def org_ref(obj):
 
 
 def write_seo_files():
-    urls = "".join(f"  <url><loc>{BASE}{p}</loc>{f'<lastmod>{lm}</lastmod>' if lm else ''}</url>\n" for p, lm in built)
-    open(f"{SITE}/sitemap.xml", "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
+    """sitemap.xml with an image entry (largest size) for every photo each page shows."""
+    def entry(p, lm, imgs):
+        pics = "".join(f"<image:image><image:loc>{BASE}/assets/img/{n}-l.webp</image:loc></image:image>" for n in imgs)
+        return f"  <url><loc>{BASE}{p}</loc>{f'<lastmod>{lm}</lastmod>' if lm else ''}{pics}</url>\n"
+    urls = "".join(entry(*b) for b in built)
+    open(f"{SITE}/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+                                          f'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n{urls}</urlset>\n')
     open(f"{SITE}/robots.txt", "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
 
 

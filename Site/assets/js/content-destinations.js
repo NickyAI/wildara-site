@@ -9,12 +9,14 @@ window.WILDARA_DESTINATIONS = [
   "excerpt": "Tanzania's most celebrated park, where the Seronera valley holds lions, leopards and cheetahs all year and the Great Migration moves across the plains in a great seasonal circle.",
   "hero": "lion-lioness",
   "images": [
+   "leopard-resting-acacia-branch-tanzania",
+   "male-lion-sleeping-close-up-tanzania",
+   "lioness-walking-safari-track-tanzania",
+   "two-leopards-climbing-tree-tanzania",
+   "masai-giraffe-acacia-tree-tanzania",
    "sunset-acacia",
    "cheetah-mound",
-   "lions-resting",
-   "buffalo-serengeti",
-   "lone-acacia-herd",
-   "silhouette-vehicle"
+   "lions-resting"
   ],
   "intro": [
    "The name comes from the Maasai word for endless plains, and on the first morning it is easy to see why. The Serengeti unrolls in every direction, a sea of short grass broken by granite kopjes, flat-topped acacias and the dark ribbons of seasonal rivers. Yet the real story is told at closer range: a leopard's tail hanging from a sausage tree, the twitch of a lioness's ear in the long grass, fresh cheetah tracks in the dust beside the road. This is where Wild Within begins.",
@@ -156,12 +158,12 @@ window.WILDARA_DESTINATIONS = [
   "excerpt": "The remote northern Serengeti, where the Mara River winds through rolling hills and the herds gather to cross between July and October, watched closely by crocodiles and patient lions.",
   "hero": "migration-crossing",
   "images": [
+   "wildebeest-river-crossing-rocks-tanzania",
+   "topi-antelope-pair-plains-tanzania",
+   "elephant-bull-grazing-plains-tanzania",
    "wildebeest-walk",
    "migration-watchers",
-   "elephant-mara",
-   "zebra-herd",
-   "lioness-grass",
-   "sunset-tree"
+   "elephant-mara"
   ],
   "intro": [
    "The northern Serengeti feels different from the central plains. The land rises into rolling hills and wooded valleys, granite outcrops catch the evening light, and the Mara River cuts a deep, muddy channel along the border with Kenya. For much of the year it is one of the quietest corners of the park. Then, usually from July, the migration arrives, and the riverbanks become the setting for one of the most dramatic wildlife events on earth.",
@@ -303,12 +305,12 @@ window.WILDARA_DESTINATIONS = [
   "excerpt": "On the short-grass plains around Lake Ndutu, hundreds of thousands of wildebeest gather to give birth each year, drawing lions, cheetahs and hyenas into some of the most intense predator action anywhere.",
   "hero": "wildebeest-grass",
   "images": [
+   "wildebeest-zebra-herds-green-plains-tanzania",
+   "cheetahs-resting-long-grass-tanzania",
+   "lionesses-resting-mound-plains-tanzania",
+   "kori-bustard-golden-grass-tanzania",
    "cheetahs-resting",
-   "zebras-pair",
-   "lioness-grass",
-   "wildebeest-walk",
-   "lone-tree",
-   "elephants-pair"
+   "wildebeest-walk"
   ],
   "intro": [
    "Every year, as the short rains green the southern plains, the migration turns south and settles on the open grasslands that straddle the boundary of the Serengeti and the Ngorongoro Conservation Area. The grass here grows on volcanic soils that are rich in minerals, ideal for nursing mothers. Around Lake Ndutu and Lake Masek, the plains fill with wildebeest and zebra as far as you can see, and the air carries the low, constant grunting of the herds.",
@@ -448,14 +450,16 @@ window.WILDARA_DESTINATIONS = [
   "region": "Northern circuit",
   "tagline": "An ancient caldera where rhino, lion and flamingo share one remarkable floor.",
   "excerpt": "The world's largest intact volcanic caldera, a UNESCO World Heritage Site whose sheltered floor holds an extraordinary concentration of wildlife, including one of Tanzania's best chances of seeing black rhino.",
-  "hero": "zebras-mist",
+  "hero": "rhinos-grazing-grassland-tanzania",
   "images": [
-   "buffalo-birds",
-   "elephant-vehicle",
-   "lions-resting",
-   "zebra-herd",
-   "boy-vehicle",
-   "ostrich-tree"
+   "rhino-pair-open-plains-tanzania",
+   "hippos-flamingos-lake-tanzania",
+   "lion-pride-resting-water-edge-tanzania",
+   "wildebeest-herd-grassland-lake-tanzania",
+   "male-ostrich-grassland-tanzania",
+   "zebras-mist",
+   "black-backed-jackal-resting-tanzania",
+   "buffalo-birds"
   ],
   "intro": [
    "Standing on the rim at dawn, with mist pooling far below, the Ngorongoro Crater looks almost unreal. The steep forested walls drop some 600 metres to a floor of grassland, swamp and soda lake, and as the cloud lifts, dark shapes resolve into herds of buffalo and zebra. Formed when a great volcano collapsed millions of years ago, it is widely described as the world's largest intact volcanic caldera, and it is one of the most rewarding wildlife destinations in Africa.",
@@ -604,12 +608,14 @@ window.WILDARA_DESTINATIONS = [
   "excerpt": "A park of ancient baobabs and seasonal swamps where, in the dry months, the Tarangire River draws some of the largest elephant gatherings in northern Tanzania, along with lions, leopards and rich birdlife.",
   "hero": "elephant-herd",
   "images": [
+   "river-valley-safari-viewpoint-tanzania",
+   "elephant-family-greeting-tanzania",
+   "elephant-dust-riverbank-tanzania",
+   "young-elephant-sandy-riverbed-tanzania",
+   "banded-mongoose-on-rock-tanzania",
+   "southern-ground-hornbills-tree-tanzania",
    "giraffes-tall",
-   "elephants-pair",
-   "lone-acacia-herd",
-   "buffalo-birds",
-   "binocular-girls",
-   "sunset-acacia"
+   "elephants-pair"
   ],
   "intro": [
    "Tarangire is often the first park on a northern Tanzania safari, and it sets the tone beautifully. Just a couple of hours from Arusha, it is a landscape of rolling savannah, acacia woodland and, above all, baobabs: vast, silver-barked trees with swollen trunks and branches like roots reaching for the sky. Some are thought to be many centuries old, and their hollowed trunks carry the scars of generations of elephants searching for moisture.",
@@ -751,12 +757,14 @@ window.WILDARA_DESTINATIONS = [
   "excerpt": "A compact, beautifully varied park at the foot of the Great Rift Valley escarpment, where groundwater forest gives way to open shoreline, hippo pools and the soda lake that gives it its name.",
   "hero": "giraffe-pair",
   "images": [
+   "olive-baboons-grooming-forest-tanzania",
+   "elephant-mother-and-calf-tanzania",
+   "impala-beside-tree-golden-light-tanzania",
+   "giraffe-green-woodland-tanzania",
+   "elephant-portrait-ear-close-up-tanzania",
+   "vervet-monkey-on-branch-tanzania",
    "elephants-pair",
-   "buffalo-birds",
-   "giraffes-tall",
-   "lone-tree",
-   "child-binoculars",
-   "zebras-pair"
+   "giraffes-tall"
   ],
   "intro": [
    "Lake Manyara is a park of contrasts compressed into a narrow strip of land. On one side, the western wall of the Great Rift Valley rises sharply, its slopes cloaked in woodland. On the other, a shallow soda lake stretches away, edged with grassland and, at times, pink with flamingos. In between lie forest, swamp and acacia woodland, all within easy reach of a single game drive. It is a place that rewards those who slow down and notice the small things.",
@@ -905,12 +913,12 @@ window.WILDARA_DESTINATIONS = [
   "excerpt": "A remote, sun-baked soda lake below the Eyasi escarpment, home to the Hadzabe, among the last hunter-gatherers in Africa, and the pastoralist Datoga, known for their skill in metalwork.",
   "hero": "ostrich-tree",
   "images": [
+   "acacia-silhouette-orange-sunset-tanzania",
    "lone-tree",
    "sunset-tree",
    "boy-vehicle",
    "silhouette-vehicle",
-   "lone-acacia-herd",
-   "sunset-acacia"
+   "lone-acacia-herd"
   ],
   "intro": [
    "Lake Eyasi lies in a remote, arid corner south of the Ngorongoro highlands, tucked between the Eyasi escarpment and the hills to the south. It is a seasonal soda lake whose shoreline shifts with the rains, surrounded by acacia scrub, doum palms and ancient baobabs. The light here is harsh and golden, and the pace slows. After days of game drives, Eyasi offers something different: a chance to meet the people who have lived in this landscape for generations.",
@@ -1051,12 +1059,14 @@ window.WILDARA_DESTINATIONS = [
   "excerpt": "Our home town and the starting point of every northern safari, with Arusha National Park close by: Mount Meru's forested slopes, the Momella Lakes, colobus monkeys and walking safaris.",
   "hero": "giraffes-tall",
   "images": [
+   "giraffe-green-woodland-tanzania",
+   "waterbuck-long-grass-tanzania",
+   "olive-baboons-grooming-forest-tanzania",
+   "vervet-monkey-on-branch-tanzania",
    "buffalo-birds",
    "zebras-mist",
    "binocular-girls",
-   "giraffe-pair",
-   "child-binoculars",
-   "lone-tree"
+   "giraffe-pair"
   ],
   "intro": [
    "Arusha sits at the foot of Mount Meru and is widely known as the safari capital of northern Tanzania. It is our home, and it is where most journeys begin and end. The town has a lively, green character, with markets, coffee farms and the mountain often looming through the clouds. Many travellers arrive at Kilimanjaro International Airport, around an hour away, and spend a night here to rest before setting out for the parks.",

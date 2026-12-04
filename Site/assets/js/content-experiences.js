@@ -7,7 +7,7 @@ window.WILDARA_EXPERIENCES = [
 "tagline": "Millions of hooves, one ancient rhythm, and a front-row seat on the plains.",
 "excerpt": "Trace the year-round journey of wildebeest and zebra across the Serengeti, from the calving grounds of Ndutu to the dramatic Mara River crossings of the far north.",
 "hero": "migration-crossing",
-"images": ["wildebeest-walk", "migration-watchers", "zebra-herd", "wildebeest-grass"],
+"images": ["wildebeest-river-crossing-rocks-tanzania", "wildebeest-zebra-herds-green-plains-tanzania", "wildebeest-crossing-safari-track-tanzania", "migration-watchers", "wildebeest-walk", "zebra-herd"],
 "intro": [
 "There is no single moment called the Great Migration. It is a year-long circuit, a slow and restless loop in which vast herds of wildebeest, accompanied by zebra and gazelle, follow the rains and the fresh grass they bring across the Serengeti ecosystem. Predators shadow them at every stage. To witness it is to understand that the plains are never still, and that what you see on any given morning is one frame of a much longer story that has played out here for countless generations.",
 "Where you go depends on when you travel. Early in the year the herds gather on the short grass plains around Ndutu, where calves arrive in their thousands within a few weeks. Through the middle months they drift west and north, and from around July the drama shifts to the Northern Serengeti, where the Mara River becomes the stage for the crossings that so many travellers dream of seeing. Between these chapters, the Central Serengeti offers superb resident wildlife at any time.",
@@ -54,7 +54,7 @@ window.WILDARA_EXPERIENCES = [
 "tagline": "Lion, leopard, elephant, buffalo and rhino, sought with patience and an expert eye.",
 "excerpt": "Private game drives through the Serengeti, Tarangire and Ngorongoro Crater in search of Africa's most celebrated animals, with time to linger over the cats that make the plains so compelling.",
 "hero": "lion-lioness",
-"images": ["cheetah-mound", "buffalo-serengeti", "elephant-herd", "lions-resting"],
+"images": ["rhinos-grazing-grassland-tanzania", "leopard-resting-acacia-branch-tanzania", "elephant-bull-grazing-plains-tanzania", "buffalo-serengeti", "lion-pride-resting-water-edge-tanzania", "cheetah-mound"],
 "intro": [
 "The phrase Big Five was coined by hunters to describe the animals most challenging to track on foot: lion, leopard, elephant, buffalo and rhino. Today it belongs to photographers and wildlife lovers, and it remains a wonderful way to frame a first safari. Northern Tanzania is one of the finest places on the continent to seek them, with each park offering its own strengths, from the elephant herds of Tarangire to the rhino of the Ngorongoro Crater and the celebrated big cats of the Serengeti.",
 "Yet the most memorable sightings are rarely about ticking a list. They are about the lioness who rises from the grass and stretches before an evening hunt, the leopard draped along a sausage tree branch, or a pair of cheetahs scanning the plains from a termite mound. Our guides are skilled at reading tracks, alarm calls and the behaviour of other animals, and they will give you the context that turns a sighting into an understanding of how these creatures live.",
@@ -102,7 +102,7 @@ window.WILDARA_EXPERIENCES = [
 "tagline": "Drift silently over the Serengeti as the sun rises and the plains wake below.",
 "excerpt": "An optional dawn flight over the Serengeti, gliding above herds and acacia woodland in near silence, followed by a celebratory breakfast in the bush. A perspective few travellers ever forget.",
 "hero": "sunset-acacia",
-"images": ["lone-tree", "lone-acacia-herd", "wildebeest-walk", "giraffes-tall"],
+"images": ["wildebeest-zebra-herds-green-plains-tanzania", "lone-tree", "lone-acacia-herd", "wildebeest-walk", "giraffes-tall"],
 "intro": [
 "Few experiences change the way you see Africa quite like a balloon flight. Long before the first game drive vehicles appear, you rise into the cool morning air as the sun lifts over the horizon. Below, the Serengeti unfolds in every direction: winding river courses traced by trees, herds scattered like brushstrokes across the grass, and the long shadows of acacias stretching towards the west. From above, the scale of the ecosystem finally makes sense.",
 "What surprises most people is the quiet. Between the occasional roar of the burner, there is only the soft rustle of wind and the sounds drifting up from the ground: the call of a bird, the snort of a wildebeest, the bark of a zebra. Balloons fly with the breeze, so each flight follows its own path, and the pilot will adjust altitude to bring you low over a herd or high enough to take in the full sweep of the plains.",
@@ -149,7 +149,7 @@ window.WILDARA_EXPERIENCES = [
 "tagline": "Leave the vehicle behind and discover the bush through tracks, scents and sounds.",
 "excerpt": "Guided walks with an armed ranger where permitted, revealing the smaller wonders of the bush: tracks in the sand, medicinal plants, birdsong and the thrill of moving through wild country on foot.",
 "hero": "giraffes-tall",
-"images": ["lone-acacia-herd", "zebras-mist", "buffalo-birds", "ostrich-tree"],
+"images": ["impala-beside-tree-golden-light-tanzania", "waterbuck-long-grass-tanzania", "banded-mongoose-on-rock-tanzania", "lone-acacia-herd", "zebras-mist", "ostrich-tree"],
 "intro": [
 "A walking safari reverses the usual perspective. Instead of watching the bush through a window, you become part of it. Every sense sharpens: the crunch of dry grass underfoot, the warm scent of wild sage, the alarm call of a francolin somewhere ahead. Walking is not about getting close to big game. It is about the details, and that is exactly where the Wild Within philosophy begins. Slow down, look closely and the landscape starts to speak.",
 "On foot, the bush reveals stories you would drive straight past. A line of tiny tracks shows where a genet crossed in the night. A dung beetle rolls its prize across the path. Your guide may stop to point out a plant used in traditional medicine, the architecture of a termite mound or the browsing line on a thorn tree where giraffes have fed. Larger animals are seen at a respectful distance, which only adds to the sense of quiet wonder.",
@@ -244,7 +244,7 @@ window.WILDARA_EXPERIENCES = [
 "tagline": "Lantern light, the scent of woodsmoke and a table set beneath African stars.",
 "excerpt": "From picnic lunches under acacia trees to a sundowner as the plains turn gold and private bush dinners by lantern light, meals become some of the most memorable moments of your safari.",
 "hero": "sundowner-couple",
-"images": ["silhouette-vehicle", "sunset-tree", "sunset-acacia", "lone-tree"],
+"images": ["acacia-silhouette-orange-sunset-tanzania", "silhouette-vehicle", "sunset-tree", "sunset-acacia", "lone-tree"],
 "intro": [
 "On safari, food is never just about the plate. It is about where you sit, what you hear and the light that falls around you. Every Wildara safari is full board, and on game drive days lunch is a picnic enjoyed somewhere scenic in the park: beneath a spreading tree, on a rise overlooking the plains or beside a quiet waterhole. These simple meals in wild places often become cherished memories.",
 "The sundowner is perhaps the most beloved of safari rituals. As the afternoon heat fades, your guide finds a spot with a view, and a drink is poured as the sky turns from gold to crimson to violet. The sounds of the bush shift as night approaches. Elephants move towards water, birds settle, and somewhere in the distance a lion may begin to call. It is a moment to pause and simply take it all in.",
@@ -291,7 +291,7 @@ window.WILDARA_EXPERIENCES = [
 "tagline": "Shared discoveries, wide eyes and stories your family will retell for years.",
 "excerpt": "Private safaris shaped around your family's pace, with flexible game drives, engaging guides and destinations chosen for variety, so every generation finds something to love.",
 "hero": "child-binoculars",
-"images": ["boy-vehicle", "elephant-vehicle", "zebras-pair", "giraffe-pair"],
+"images": ["elephant-mother-and-calf-tanzania", "boy-vehicle", "elephant-vehicle", "masai-giraffe-acacia-tree-tanzania", "zebras-pair", "giraffe-pair"],
 "intro": [
 "There is something special about seeing Africa through a child's eyes. The first elephant, close enough to hear it breathing. A giraffe peering over a treetop. A lion cub tumbling in the grass. Children notice details adults miss, from a chameleon on a branch to a dung beetle at work, and their excitement is wonderfully contagious. A family safari is an adventure that brings generations together, creating shared memories that last long after you return home.",
 "A private safari is ideally suited to families. With your own vehicle and guide, the pace is entirely yours. Game drives can be shorter when attention spans run low, breaks can be taken whenever needed, and there is no worry about disturbing other guests. The pop-up roof gives everyone a clear view, binoculars are on board for budding naturalists, and charging points keep cameras and tablets ready for every sighting. Mineral water on board keeps everyone refreshed between stops.",
@@ -387,7 +387,7 @@ window.WILDARA_EXPERIENCES = [
 "tagline": "Chase the golden light, wait for the moment and let the image find you.",
 "excerpt": "Private game drives built around light, angles and patience, with a guide who understands that the perfect frame may take an hour of stillness. Ideal for keen photographers of every level.",
 "hero": "cheetahs-resting",
-"images": ["elephants-pair", "zebras-mist", "lioness-grass", "buffalo-birds"],
+"images": ["two-leopards-climbing-tree-tanzania", "southern-ground-hornbills-tree-tanzania", "male-lion-resting-golden-grass-tanzania", "kori-bustard-golden-grass-tanzania", "hippos-flamingos-lake-tanzania", "elephant-portrait-ear-close-up-tanzania", "lioness-grass", "zebras-mist"],
 "intro": [
 "Northern Tanzania is one of the world's great places for wildlife photography. The light at dawn and dusk is soft and warm, the landscapes are vast and varied, and the animals are often relaxed around vehicles. From cheetahs on termite mounds to elephants beneath baobabs and zebras emerging from the morning mist, every day brings new subjects and fresh opportunities to tell a story through the lens. No two mornings ever look quite the same.",
 "The secret to great wildlife images is rarely the camera. It is time, position and patience. On a private Wildara safari, you have all three. Your guide will help position the vehicle for the best light and background, switch off the engine to avoid vibration, and wait for as long as it takes for the moment you are hoping for. The pop-up roof gives you a stable, elevated platform, and charging points on board keep batteries ready.",

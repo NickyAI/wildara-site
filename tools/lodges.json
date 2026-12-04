@@ -2,7 +2,7 @@
   {
     "id": "serengeti-classic-view-camp", "name": "Serengeti Classic View Camp", "match": "classic view",
     "type": "Tented camp", "area": "Central Serengeti, near Seronera", "region": "serengeti", "dests": ["serengeti"],
-    "category": "Mid-range", "hero": "lone-tree", "images": ["cheetah-mound", "lions-resting"],
+    "category": "Mid-range", "hero": "masai-giraffe-acacia-tree-tanzania", "images": ["wildebeest-crossing-safari-track-tanzania", "male-lion-resting-golden-grass-tanzania"],
     "summary": "Spacious en-suite tents near the Seronera airstrip, in the heart of the park's resident predator country.",
     "body": [
       "Serengeti Classic View Camp sits in the central Serengeti near the Seronera airstrip, close to the river valley and the big cats that hunt along it. It is the camp we use most often for nights in the middle of the park.",
@@ -13,7 +13,7 @@
   {
     "id": "kontiki-serengeti-camp", "name": "Kontiki Serengeti Camp", "match": "kon ?tiki",
     "type": "Tented camp", "area": "Central Serengeti, and the north in migration season", "region": "serengeti", "dests": ["serengeti", "mara"],
-    "category": "", "hero": "sunset-acacia", "images": ["lioness-grass", "migration-watchers"],
+    "category": "", "hero": "wildebeest-zebra-herds-green-plains-tanzania", "images": ["lion-and-lioness-dry-grass-tanzania", "black-backed-jackal-resting-tanzania"],
     "summary": "A classic canvas camp on the central plains, with game drives starting almost from the door.",
     "body": [
       "Kontiki Serengeti Camp is a canvas camp on the central plains that keeps you close to the wilderness. It suits travellers who want the atmosphere of a classic safari camp, with game drives starting almost from the door and the sounds of the bush around you at night.",
@@ -24,7 +24,7 @@
   {
     "id": "mara-heritage-camp", "name": "Mara Heritage Camp", "match": "mara heritage",
     "type": "Tented camp", "area": "Kogatende, Northern Serengeti", "region": "serengeti", "dests": ["mara"],
-    "category": "Mid-range", "hero": "migration-crossing", "images": ["wildebeest-grass", "elephant-mara"],
+    "category": "Mid-range", "hero": "wildebeest-river-crossing-rocks-tanzania", "images": ["topi-antelope-pair-plains-tanzania", "elephant-tall-grass-plains-tanzania"],
     "summary": "A hilltop camp at Kogatende, within reach of the Mara River during the crossing season.",
     "body": [
       "Mara Heritage Camp stands on a hill at Kogatende, surrounded by evergreen trees and looking out over the plains of the northern Serengeti. From July to November the great wildebeest migration moves through this part of the park, and the camp keeps you within reach of the Mara River crossings.",
@@ -35,7 +35,7 @@
   {
     "id": "untamed-migration-camp", "name": "Untamed Migration Camp", "match": "untamed",
     "type": "Seasonal tented camp", "area": "Ndutu, southern Serengeti", "region": "serengeti", "dests": ["ndutu"],
-    "category": "Mid-range", "season": "December to April", "hero": "wildebeest-walk", "images": ["cheetahs-resting", "ostrich-tree"],
+    "category": "Mid-range", "season": "December to April", "hero": "male-ostrich-grassland-tanzania", "images": ["kori-bustard-golden-grass-tanzania", "lioness-resting-grassy-mound-tanzania"],
     "summary": "A seasonal camp at Ndutu that opens for the calving months, close to the herds and their predators.",
     "body": [
       "Untamed Migration Camp is a seasonal camp in the Ndutu area, open from December to April when the wildebeest gather on the southern plains to give birth. It keeps you close to the herds and the predators that follow them.",
@@ -46,7 +46,7 @@
   {
     "id": "angata-ngorongoro-camp", "name": "Ang'ata Ngorongoro Camp", "match": "ang.?ata",
     "type": "Tented camp", "area": "Eastern rim of the Ngorongoro Crater", "region": "ngorongoro", "dests": ["ngorongoro", "ndutu"],
-    "category": "Mid-range", "hero": "zebras-mist", "images": ["buffalo-serengeti", "child-binoculars"],
+    "category": "Mid-range", "hero": "wildebeest-herd-grassland-lake-tanzania", "images": ["lion-pride-resting-water-edge-tanzania", "hippos-flamingos-lake-tanzania"],
     "summary": "An intimate camp of eight tents on the crater rim, for an early descent into the Crater.",
     "body": [
       "Ang'ata Ngorongoro Camp is set on the eastern side of the Ngorongoro Crater rim. Sleeping on the rim means a short, early descent into the Crater the next morning, when the animals are most active, and cool highland evenings by the fire.",
@@ -57,7 +57,7 @@
   {
     "id": "embalakai-ngorongoro-camp", "name": "Embalakai Ngorongoro Camp", "match": "embalakai",
     "type": "Tented camp", "area": "Ngorongoro Highlands", "region": "ngorongoro", "dests": ["ngorongoro"],
-    "category": "", "hero": "lions-resting", "images": ["zebras-pair", "buffalo-birds"],
+    "category": "", "hero": "rhinos-grazing-grassland-tanzania", "images": ["rhino-pair-open-plains-tanzania", "buffalo-serengeti"],
     "summary": "Stylish tents in the forest and grassland of the conservation area, within reach of the Crater.",
     "body": [
       "Embalakai Ngorongoro Camp, part of Embalakai Authentic Camps, is set in the highlands of the Ngorongoro Conservation Area, surrounded by forest and grassland. It offers a genuine sense of remoteness and puts you within reach of the Crater for an early start.",
@@ -68,7 +68,7 @@
   {
     "id": "lake-burunge-tented-lodge", "name": "Lake Burunge Tented Lodge", "match": "burunge",
     "type": "Tented lodge", "area": "Lake Burunge, 10 minutes from Tarangire", "region": "tarangire", "dests": ["tarangire"],
-    "category": "", "hero": "elephant-herd", "images": ["giraffes-tall", "elephants-pair"],
+    "category": "", "hero": "elephant-family-greeting-tanzania", "images": ["banded-mongoose-on-rock-tanzania", "river-valley-safari-viewpoint-tanzania"],
     "summary": "Permanent tents near Lake Burunge, only ten minutes from Tarangire National Park.",
     "body": [
       "Lake Burunge Tented Lodge is set near the shores of Lake Burunge, only about ten minutes from Tarangire National Park. Staying this close lets you enter the park early and come back to evening light over the lake and the savannah.",
@@ -79,7 +79,7 @@
   {
     "id": "kankari-lodge", "name": "Kankari Lodge", "match": "kankari",
     "type": "Lodge", "area": "Outskirts of Karatu, Ngorongoro Highlands", "region": "karatu", "dests": ["manyara", "ngorongoro", "tarangire", "eyasi"],
-    "category": "Mid-range", "hero": "sunset-tree", "images": ["giraffe-pair", "zebra-herd"],
+    "category": "Mid-range", "hero": "elephant-mother-and-calf-tanzania", "images": ["vervet-monkey-on-branch-tanzania", "giraffe-green-woodland-tanzania"],
     "summary": "A calm lodge on the edge of Karatu, well placed for Lake Manyara, the Crater and Lake Eyasi.",
     "body": [
       "Kankari Lodge is on the outskirts of Karatu town in the Ngorongoro Highlands. Its location makes it an ideal base for exploring Lake Manyara National Park and the Ngorongoro Conservation Area, and a convenient stop after a day in Tarangire.",
@@ -90,7 +90,7 @@
   {
     "id": "marera-valley-lodge", "name": "Marera Valley Lodge", "match": "marera",
     "type": "Lodge", "area": "Between Karatu and Rhotia village", "region": "karatu", "dests": ["manyara", "ngorongoro"],
-    "category": "Mid-range", "hero": "silhouette-vehicle", "images": ["elephants-pair", "lone-acacia-herd"],
+    "category": "Mid-range", "hero": "elephant-portrait-ear-close-up-tanzania", "images": ["impala-beside-tree-golden-light-tanzania", "impala-portrait-evening-light-tanzania"],
     "summary": "A peaceful rural lodge between Karatu and Rhotia, on the road to Ngorongoro and the Serengeti.",
     "body": [
       "Marera Valley Lodge lies between Karatu town and Rhotia village, just off the main road to Ngorongoro and the Serengeti. It is a natural overnight stop on the way into the parks or on the way back.",
@@ -101,7 +101,7 @@
   {
     "id": "olea-farm-lodge", "name": "Olea Farm Lodge", "match": "olea",
     "type": "Lodge", "area": "Karatu", "region": "karatu", "dests": ["manyara", "ngorongoro", "tarangire"],
-    "category": "Mid-range", "hero": "giraffe-pair", "images": ["elephant-herd", "zebras-pair"],
+    "category": "Mid-range", "hero": "elephants-pair", "images": ["olive-baboons-grooming-forest-tanzania", "waterbuck-long-grass-tanzania"],
     "summary": "A tranquil farm lodge with a pool, and family, double and triple rooms.",
     "body": [
       "Olea Farm Lodge is a tranquil retreat in the heart of Karatu, surrounded by green landscapes and wide views. It is convenient for the Ngorongoro Crater, Lake Manyara National Park and Tarangire National Park.",
@@ -112,7 +112,7 @@
   {
     "id": "farm-of-dreams-lodge", "name": "Farm of Dreams Lodge", "match": "farm of dreams",
     "type": "Lodge", "area": "Karatu, on the slopes of the Ngorongoro highlands", "region": "karatu", "dests": ["ngorongoro", "manyara"],
-    "category": "Mid-range", "hero": "sundowner-couple", "images": ["child-binoculars", "buffalo-birds"],
+    "category": "Mid-range", "hero": "lions-resting", "images": ["zebras-mist", "child-binoculars"],
     "summary": "Rooms with private terraces and a pool, in green farmland a short drive from the Crater gate.",
     "body": [
       "Farm of Dreams Lodge is in Karatu, on the south-western slopes below the Ngorongoro Crater, set among the gardens and farmland of the highlands. It is a peaceful, comfortable base a short drive from the Crater gate, ideal for travellers who prefer a lodge setting between game drives.",
@@ -123,7 +123,7 @@
   {
     "id": "karatu-safari-camp-lodge", "name": "Karatu Safari Camp Lodge", "match": "karatu safari",
     "type": "Lodge", "area": "Karatu", "region": "karatu", "dests": ["ngorongoro", "manyara"],
-    "category": "", "hero": "boy-vehicle", "images": ["zebra-herd", "giraffes-tall"],
+    "category": "", "hero": "zebra-herd", "images": ["giraffe-pair", "leopard-resting-acacia-branch-tanzania"],
     "summary": "A relaxed lodge in Karatu with a garden, terrace and bicycles to explore the area.",
     "body": [
       "Karatu Safari Camp Lodge is in Karatu, with easy access to the Ngorongoro Crater and Lake Manyara. It suits travellers looking for a relaxed, practical base, and its location keeps transfer times pleasantly short.",
@@ -134,7 +134,7 @@
   {
     "id": "eileens-tree-inn", "name": "Eileen's Tree Inn", "match": "eileen",
     "type": "Inn", "area": "Karatu", "region": "karatu", "dests": ["eyasi", "manyara", "ngorongoro"],
-    "category": "Mid-range", "hero": "ostrich-tree", "images": ["sunset-tree", "lone-tree"],
+    "category": "Mid-range", "hero": "sunset-tree", "images": ["silhouette-vehicle", "lioness-crouching-dry-grass-tanzania"],
     "summary": "A relaxed inn in the Crater Highlands town of Karatu, used on our value itineraries.",
     "body": [
       "Eileen's Tree Inn is set in the Crater Highlands town of Karatu, and is a relaxed, comfortable choice for leisure travellers.",
@@ -145,7 +145,7 @@
   {
     "id": "gold-crest-hotel-arusha", "name": "Gold Crest Hotel Arusha", "match": "gold ?crest",
     "type": "Hotel", "area": "Central Arusha", "region": "arusha", "dests": ["arusha"],
-    "category": "Four-star hotel", "hero": "giraffes-tall", "images": ["binocular-girls", "elephant-vehicle"],
+    "category": "Four-star hotel", "hero": "buffalo-birds", "images": ["lioness-walking-safari-track-tanzania", "male-lion-sleeping-close-up-tanzania"],
     "summary": "A four-star hotel near the centre of Arusha, with a pool, gym and airport shuttle.",
     "body": [
       "Gold Crest Hotel Arusha is a four-star hotel near the heart of Arusha, a practical and comfortable base for the first or last night of a safari.",
@@ -156,7 +156,7 @@
   {
     "id": "kibo-palace-hotel", "name": "Kibo Palace Hotel", "match": "kibo palace",
     "type": "Hotel", "area": "Arusha town", "region": "arusha", "dests": ["arusha"],
-    "category": "Four-star hotel", "hero": "elephant-vehicle", "images": ["giraffe-pair", "sundowner-couple"],
+    "category": "Four-star hotel", "hero": "lionesses-resting-mound-plains-tanzania", "images": ["cheetahs-resting-long-grass-tanzania", "cheetah-mound"],
     "summary": "A four-star city hotel near the Arusha International Conference Centre, with 77 rooms and suites.",
     "body": [
       "Kibo Palace Hotel opened in 2006 and is well placed in Arusha, close to the Arusha International Conference Centre, the United Nations offices and the East African Community headquarters. It is a convenient stay for arrivals and departures, close to the town's restaurants and shops.",
@@ -167,7 +167,7 @@
   {
     "id": "arusha-planet-lodge", "name": "Arusha Planet Lodge", "match": "planet lodge",
     "type": "Lodge", "area": "Arusha", "region": "arusha", "dests": ["arusha"],
-    "category": "Mid-range", "hero": "binocular-girls", "images": ["giraffes-tall", "zebras-mist"],
+    "category": "Mid-range", "hero": "lion-lioness", "images": ["lioness-grass", "lone-acacia-herd"],
     "summary": "Chalets decorated with African design, in a green and peaceful corner of Arusha.",
     "body": [
       "Arusha Planet Lodge is a relaxed lodge in Arusha, surrounded by greenery. It suits travellers looking for a calm place to rest before setting out for the parks, or after returning from the bush.",
@@ -178,7 +178,7 @@
   {
     "id": "fun-retreat-resort", "name": "Fun Retreat Resort", "match": "fun retreat",
     "type": "Resort", "area": "Arusha", "region": "arusha", "dests": ["arusha"],
-    "category": "", "hero": "boy-vehicle", "images": ["sundowner-couple", "child-binoculars"],
+    "category": "", "hero": "cheetahs-resting", "images": ["lone-tree", "zebras-pair"],
     "summary": "A family-friendly resort in Arusha with play areas, a spa, yoga and garden-view rooms.",
     "body": [
       "The Fun Retreat is a resort in Arusha that lives up to its name, with large indoor and outdoor entertainment and play areas that make it a good choice for families.",
@@ -240,11 +240,8 @@
       "arusha"
     ],
     "category": "Premium",
-    "hero": "giraffes-tall",
-    "images": [
-      "sundowner-couple",
-      "binocular-girls"
-    ],
+    "hero": "elephant-dust-riverbank-tanzania",
+    "images": ["elephant-herd", "migration-crossing"],
     "summary": "A sophisticated retreat among coffee and tea plantations, with views towards Mount Meru.",
     "body": [
       "Gran Meliá Arusha is a sophisticated retreat set among coffee and tea plantations on the edge of Arusha, with beautiful views towards Mount Meru. It is the hotel our premium safaris use to begin or end the journey in comfort.",
@@ -269,11 +266,8 @@
       "arusha"
     ],
     "category": "Premium",
-    "hero": "elephant-vehicle",
-    "images": [
-      "giraffe-pair",
-      "zebras-mist"
-    ],
+    "hero": "migration-watchers",
+    "images": ["wildebeest-grass", "elephant-mara"],
     "summary": "An upscale, peaceful hotel in landscaped grounds, with views towards Mount Meru and a pool.",
     "body": [
       "Mount Meru Hotel offers an upscale, peaceful stay in Arusha, set within landscaped gardens with views towards Mount Meru and close to the city's safari gateway atmosphere.",
@@ -298,11 +292,8 @@
       "arusha"
     ],
     "category": "Premium",
-    "hero": "sundowner-couple",
-    "images": [
-      "binocular-girls",
-      "giraffes-tall"
-    ],
+    "hero": "wildebeest-walk",
+    "images": ["binocular-girls", "elephant-vehicle"],
     "summary": "Plantation-inspired rooms within a historic coffee plantation, with gardens and a spa.",
     "body": [
       "Arusha Coffee Lodge is a charming premium retreat set within a historic coffee plantation, with lush coffee trees and gardens around plantation-inspired rooms.",
@@ -328,11 +319,8 @@
       "manyara"
     ],
     "category": "Premium",
-    "hero": "sunset-tree",
-    "images": [
-      "elephants-pair",
-      "zebra-herd"
-    ],
+    "hero": "sunset-acacia",
+    "images": ["boy-vehicle", "black-backed-jackal-resting-tanzania"],
     "summary": "A tranquil highland hideaway in the green countryside of Karatu, between the parks.",
     "body": [
       "The Retreat at Ngorongoro is an intimate, tranquil hideaway in the green highland countryside around Karatu. It is the lodge our premium safaris use most often between Tarangire, the Serengeti and the Crater.",
@@ -357,11 +345,8 @@
       "manyara"
     ],
     "category": "Premium",
-    "hero": "giraffe-pair",
-    "images": [
-      "buffalo-birds",
-      "child-binoculars"
-    ],
+    "hero": "lion-pride-resting-water-edge-tanzania",
+    "images": ["hippos-flamingos-lake-tanzania", "rhino-pair-open-plains-tanzania"],
     "summary": "Stylish rooms and lush gardens in the Karatu highlands, within reach of the Crater and Manyara.",
     "body": [
       "Ngorongoro Turaco Lodge is a refined, tranquil base in the Karatu highlands, within reach of the Ngorongoro Crater and Lake Manyara.",
@@ -386,11 +371,8 @@
       "manyara"
     ],
     "category": "Premium",
-    "hero": "silhouette-vehicle",
-    "images": [
-      "sundowner-couple",
-      "zebras-mist"
-    ],
+    "hero": "buffalo-serengeti",
+    "images": ["zebras-mist", "child-binoculars"],
     "summary": "An elegant country-estate retreat by Elewana, set within a coffee estate in the highlands.",
     "body": [
       "The Manor at Ngorongoro, by Elewana, is an elegant country-estate retreat set within a coffee estate in the Ngorongoro Highlands.",
@@ -415,11 +397,8 @@
       "ngorongoro"
     ],
     "category": "Premium",
-    "hero": "zebras-mist",
-    "images": [
-      "lions-resting",
-      "buffalo-serengeti"
-    ],
+    "hero": "leopard-resting-acacia-branch-tanzania",
+    "images": ["lioness-crouching-dry-grass-tanzania", "lioness-walking-safari-track-tanzania"],
     "summary": "Elegant tented suites in the forested crater highlands, close to the Crater for an early descent.",
     "body": [
       "Ngorongoro Lion's Paw is tucked into the forested highlands close to the Ngorongoro Crater, a private and atmospheric base for an early descent into the Crater.",
@@ -443,11 +422,8 @@
       "ngorongoro"
     ],
     "category": "Premium",
-    "hero": "buffalo-serengeti",
-    "images": [
-      "zebras-mist",
-      "lions-resting"
-    ],
+    "hero": "male-lion-sleeping-close-up-tanzania",
+    "images": ["lioness-resting-grassy-mound-tanzania", "topi-antelope-pair-plains-tanzania"],
     "summary": "Stone-built suites on the crater rim, with panoramic views down into the Crater.",
     "body": [
       "Ngorongoro Serena Safari Lodge is dramatically positioned along the rim of the Ngorongoro Crater, with panoramic views over the caldera.",
@@ -470,11 +446,8 @@
       "ngorongoro"
     ],
     "category": "Premium",
-    "hero": "child-binoculars",
-    "images": [
-      "zebras-mist",
-      "buffalo-birds"
-    ],
+    "hero": "cheetahs-resting-long-grass-tanzania",
+    "images": ["elephant-tall-grass-plains-tanzania", "cheetah-mound"],
     "summary": "An elegant highland lodge blending contemporary design with African-inspired style.",
     "body": [
       "Meliá Ngorongoro Lodge is an elegant highland escape in the Ngorongoro Highlands, blending contemporary sophistication with African-inspired design.",
@@ -499,11 +472,8 @@
       "tarangire"
     ],
     "category": "Premium",
-    "hero": "elephants-pair",
-    "images": [
-      "giraffe-pair",
-      "zebra-herd"
-    ],
+    "hero": "giraffe-green-woodland-tanzania",
+    "images": ["young-elephant-sandy-riverbed-tanzania", "southern-ground-hornbills-tree-tanzania"],
     "summary": "Perched on the Rift Valley escarpment, with panoramic views over Lake Manyara and a pool.",
     "body": [
       "Lake Manyara Serena Safari Lodge is perched on the Great Rift Valley escarpment, overlooking Lake Manyara and the wilderness below.",
@@ -527,11 +497,8 @@
       "serengeti"
     ],
     "category": "Premium",
-    "hero": "lone-acacia-herd",
-    "images": [
-      "cheetah-mound",
-      "lioness-grass"
-    ],
+    "hero": "lioness-grass",
+    "images": ["vulture-perched-bare-branch-tanzania", "vultures-marabou-storks-woodland-tanzania"],
     "summary": "Spacious tented suites with broad views across the Serengeti, combining wilderness and comfort.",
     "body": [
       "Kubukubu Tented Lodge combines the spirit of wilderness living with sophisticated comfort in the central Serengeti, with broad views across the landscape.",
@@ -555,11 +522,8 @@
       "serengeti"
     ],
     "category": "Premium",
-    "hero": "lions-resting",
-    "images": [
-      "lone-tree",
-      "cheetahs-resting"
-    ],
+    "hero": "lone-acacia-herd",
+    "images": ["two-leopards-climbing-tree-tanzania", "acacia-silhouette-orange-sunset-tanzania"],
     "summary": "An intimate camp of elegantly furnished tents, close to nature without compromising comfort.",
     "body": [
       "Nyota Luxury Camp offers an intimate safari atmosphere in the central Serengeti, designed to bring you close to nature without compromising comfort.",
@@ -583,11 +547,8 @@
       "serengeti"
     ],
     "category": "Premium",
-    "hero": "cheetah-mound",
-    "images": [
-      "lion-lioness",
-      "lone-acacia-herd"
-    ],
+    "hero": "lone-tree",
+    "images": ["young-lion-walking-dry-grass-tanzania", "elephant-bull-grazing-plains-tanzania"],
     "summary": "A hillside lodge overlooking the plains, with African-inspired architecture and a pool.",
     "body": [
       "Serengeti Serena Safari Lodge sits on a scenic hillside in the central Serengeti, with a sweeping outlook over the plains.",
@@ -611,11 +572,8 @@
       "serengeti"
     ],
     "category": "Premium",
-    "hero": "lion-lioness",
-    "images": [
-      "lone-tree",
-      "zebras-pair"
-    ],
+    "hero": "zebras-pair",
+    "images": ["wildebeest-crossing-safari-track-tanzania", "male-lion-resting-golden-grass-tanzania"],
     "summary": "Contemporary elegance in the heart of the Serengeti, with stylish interiors and elevated dining.",
     "body": [
       "Meliá Serengeti Lodge brings contemporary elegance to the heart of the Serengeti ecosystem.",
@@ -640,10 +598,7 @@
     ],
     "category": "Premium",
     "hero": "migration-crossing",
-    "images": [
-      "wildebeest-grass",
-      "elephant-mara"
-    ],
+    "images": ["elephant-bull-grazing-plains-tanzania", "wildebeest-grass"],
     "summary": "A refined tented lodge in the northern Serengeti, close to the migration landscapes.",
     "body": [
       "Mara Mara Tented Lodge is set in the wildlife-rich northern Serengeti, close to the region's seasonal migration landscapes.",
@@ -667,11 +622,8 @@
       "mara"
     ],
     "category": "Premium",
-    "hero": "migration-watchers",
-    "images": [
-      "migration-crossing",
-      "wildebeest-walk"
-    ],
+    "hero": "elephant-mara",
+    "images": ["river-valley-safari-viewpoint-tanzania", "elephant-herd"],
     "summary": "An intimate luxury tented camp in the northern Serengeti, a base for the migration.",
     "body": [
       "Baobab Mara Luxury Camp is a refined wilderness retreat in the northern Serengeti and an excellent base for exploring the migration landscapes.",
@@ -695,11 +647,8 @@
       "serengeti"
     ],
     "category": "Premium",
-    "hero": "elephant-mara",
-    "images": [
-      "wildebeest-walk",
-      "lioness-grass"
-    ],
+    "hero": "binocular-girls",
+    "images": ["lion-and-lioness-dry-grass-tanzania", "vulture-perched-bare-branch-tanzania"],
     "summary": "Classic safari elegance in the western Serengeti, with spacious tented suites and elevated views.",
     "body": [
       "Kirawira Serena Camp offers classic safari elegance in the western Serengeti, with an atmosphere of secluded adventure.",
@@ -723,11 +672,8 @@
       "ndutu"
     ],
     "category": "Premium",
-    "hero": "wildebeest-grass",
-    "images": [
-      "cheetahs-resting",
-      "ostrich-tree"
-    ],
+    "hero": "elephant-vehicle",
+    "images": ["ostrich-tree", "kori-bustard-golden-grass-tanzania"],
     "summary": "An intimate tented lodge among Ndutu's seasonal lakes, well placed for the calving season.",
     "body": [
       "Lake Masek Tented Lodge is in the wildlife-rich Ndutu region, surrounded by seasonal lakes and open plains, and well placed for the calving season and the predator activity that comes with it.",
@@ -751,11 +697,8 @@
       "ndutu"
     ],
     "category": "Premium",
-    "hero": "wildebeest-walk",
-    "images": [
-      "ostrich-tree",
-      "cheetahs-resting"
-    ],
+    "hero": "silhouette-vehicle",
+    "images": ["ostrich-tree", "boy-vehicle"],
     "summary": "A relaxed lodge among grasslands, acacia woodland and seasonal lakes in the southern Serengeti.",
     "body": [
       "Lake Ndutu Safari Lodge is surrounded by grasslands, acacia woodland and seasonal lakes that attract wildlife across the southern ecosystem.",
@@ -779,11 +722,8 @@
       "ndutu"
     ],
     "category": "Premium",
-    "hero": "ostrich-tree",
-    "images": [
-      "wildebeest-grass",
-      "lone-tree"
-    ],
+    "hero": "wildebeest-zebra-herds-green-plains-tanzania",
+    "images": ["male-ostrich-grassland-tanzania", "kori-bustard-golden-grass-tanzania"],
     "summary": "An intimate camp among the woodland and open country of the southern Serengeti.",
     "body": [
       "Southern Woodland Camp is an intimate retreat in the southern Serengeti, where woodland and open country create a peaceful setting.",
